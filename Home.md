@@ -6,6 +6,9 @@ Welcome to the RarityCore wiki!
 
 **Please follow the instructions below to access the page you need**
 
+_本页面被查看次数：_![](https://w.saobby.com/w/48xdziv6)  
+_看过的ip数_：![](https://w.saobby.com/w/ml5i4tse)
+
 ## 设定稀有度/Set Rarity
 模组有 id匹配 和 nbt匹配 两种方式来设定物品的稀有度，你需要查看不同的文档来学习用法。(Tips：内含本模组添加的指令的相关信息)
 
