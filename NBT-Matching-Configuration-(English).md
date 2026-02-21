@@ -1,5 +1,7 @@
 # NBT Matching Configuration Documentation
 
+**RarityCore only supports NBT matching in versions after 1201.8.2.**
+
 ## Overview
 
 The NBT matching system allows dynamically setting rarity through item NBT data, providing a more flexible and precise configuration method than traditional ID matching. The system supports both fuzzy matching and exact matching modes to meet different configuration needs.
