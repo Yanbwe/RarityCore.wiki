@@ -19,8 +19,8 @@ url:
 **[id匹配](https://github.com/Yanbwe/RarityCore/wiki/%E7%A8%80%E6%9C%89%E5%BA%A6%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97-(Chinese))  
 [id matching](https://github.com/Yanbwe/RarityCore/wiki/Rarity-Configuration-Guide-(English))**
 
-[text](url)  
-[text](url)
+**[NBT匹配](https://github.com/Yanbwe/RarityCore/wiki/NBT%E5%8C%B9%E9%85%8D%E9%85%8D%E7%BD%AE(Chinese))  
+[NBT matching](https://github.com/Yanbwe/RarityCore/wiki/NBT-Matching-Configuration-(English))**
 
 ## 客户端配置/Client Config
 如果你需要控制 物品名称变色、工具提示插入、物品背景纹理，或制作包含物品背景纹理的资源包，请你查看这个页面。
