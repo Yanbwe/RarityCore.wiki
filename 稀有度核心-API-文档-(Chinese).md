@@ -1,6 +1,6 @@
 # RarityCore API 文档
 
-**本文为1201.7.2的raritycore编写**
+**本文为1201.8.2的raritycore编写**
 
 ## 主要API类
 
@@ -17,13 +17,26 @@ public static final ConcurrentHashMap<ResourceLocation, Integer> ITEM_RARITY_MAP
 
 ##### 稀有度注册与管理
 ```java
-// 获取标准化的物品稀有度（小于1的视为1，大于7的视为7，推荐使用这个方法来获取稀有度，以便简化代码）
-public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
+// 获取物品堆的稀有度等级（传入NBT数据，在id匹配的基础上进行nbt匹配）
+// 使用该方法获取的稀有度可能为null，也可能不在1~7的范围内，如果使用该方法，你需要自行处理这些情况。
+public static @NotNull Integer getRarity(@Nullable ItemStack itemStack)
 
-// 获取物品原始的稀有度等级（物品稀有度可能不在1~7的范围，使用该方法时你需要自行处理这些情况）
+// 获取物品的稀有度等级（不传入NBT数据，只获取id匹配）
+// 使用该方法获取的稀有度可能为null，也可能不在1~7的范围内，如果使用该方法，你需要自行处理这些情况。
 public static @NotNull Integer getRarity(@Nullable Item item)
 
-// 注册物品稀有度
+// 获取标准化的物品稀有度（不传入NBT数据，只获取id匹配）
+// 标准化是指：null的视为1，小于1的视为1，大于7的视为7。推荐使用这个方法来获取稀有度，以便简化代码。
+public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
+
+// 获取标准化的物品稀有度（传入NBT数据，在id匹配的基础上进行nbt匹配）
+// 标准化是指：null的视为1，小于1的视为1，大于7的视为7。推荐使用这个方法来获取稀有度，以便简化代码。
+public static @NotNull Integer getNormalizedRarity(@Nullable ItemStack itemStack)
+
+// 注册物品稀有度（默认同步到客户端）
+public static void register(@Nullable Item item, int rarity)
+
+// 注册物品稀有度（可指定是否同步到客户端）
 public static void register(@Nullable Item item, int rarity, boolean syncToClients)
 
 // 删除物品稀有度注册
@@ -172,6 +185,10 @@ public static void setCheckVanillaRarity(boolean check)
 // 跳过未配置物品
 public static boolean isSkipUnconfiguredItems()
 public static void setSkipUnconfiguredItems(boolean skip)
+
+// 缓存系统
+public static boolean isEnableCacheSystem()
+public static void setEnableCacheSystem(boolean enable)
 ```
 
 ##### 验证方法
@@ -198,6 +215,7 @@ public static int getCurrentRarity()
 public static List<Integer> getAvailableRarities()
 
 // 物品稀有度修改 (仅客户端)
+// 注意：此方法只能在客户端环境调用
 @OnlyIn(Dist.CLIENT)
 public static boolean modifyItemRarity(ItemStack itemStack)
 
@@ -321,7 +339,28 @@ public static boolean validateRule(NbtMatchRule rule)
 public static int getRuleCount()
 ```
 
-### 11. NbtMatchRule (NBT匹配规则类)
+### 11. NbtCondition (NBT条件接口)
+**包路径**: `org.yanbwe.raritycore.nbtmatching.NbtCondition`
+
+#### 公共方法
+```java
+// 检查NBT标签是否匹配条件
+public boolean matches(CompoundTag nbt)
+```
+
+### 12. SimpleNbtCache (NBT缓存类)
+**包路径**: `org.yanbwe.raritycore.nbtmatching.SimpleNbtCache`
+
+#### 公共方法
+```java
+// 获取缓存的物品稀有度
+public static Integer getCachedRarity(ItemStack itemStack)
+
+// 清空缓存
+public static void clearCache()
+```
+
+### 13. NbtMatchRule (NBT匹配规则类)
 **包路径**: `org.yanbwe.raritycore.nbtmatching.NbtMatchRule`
 
 #### 公共方法
@@ -345,192 +384,25 @@ public boolean matches(ItemStack itemStack)
 public List<NbtCondition> getConditions()
 ```
 
-### 13. ConfigManager (配置管理类)
-**包路径**: `org.yanbwe.raritycore.config.ConfigManager`
+### 14. ConfigFileUtils (配置文件工具类)
 **包路径**: `org.yanbwe.raritycore.util.ConfigFileUtils`
 
 #### 公共方法
-
-##### 配置初始化与加载
 ```java
-// 初始化所有配置
-public static void initializeConfigs()
+// 确保目录存在
+public static boolean ensureDirectoryExists(Path directoryPath, String operationName)
 
-// 加载客户端配置
-public static void loadClientConfig()
+// 读取JSON配置文件
+public static JsonObject readJsonConfig(Path configFile, String operationName)
 
-// 保存客户端配置到文件
-public static void saveClientConfig()
+// 写入JSON配置文件
+public static boolean writeJsonConfig(Path configFile, JsonObject jsonObject, String operationName)
+
+// 安全地读取并更新JSON配置文件
+public static boolean updateJsonConfig(Path configFile, JsonUpdater updater, String operationName)
 ```
 
-##### 路径获取
-```java
-// 获取客户端配置路径
-public static Path getClientConfigPath()
-
-// 获取配置目录路径
-public static Path getConfigDirPath()
-
-// 获取最终稀有度配置路径
-public static Path getFinalRarityConfigPath()
-
-// 获取FinalRarityConfig文件夹路径
-public static Path getFinalRarityConfigFolderPath()
-```
-
-##### 客户端渲染配置
-```java
-// 物品边框渲染
-public static boolean isEnableItemBorderRendering()
-public static void setEnableItemBorderRendering(boolean enable)
-
-// 物品边框样式 (0:空心, 1:实心)
-public static int getItemBorderStyle()
-public static void setItemBorderStyle(int style)
-
-// 纹理边框
-public static boolean isUseTextureBorder()
-public static void setUseTextureBorder(boolean useTexture)
-
-// 物品名称变色
-public static boolean isEnableItemNameColor()
-public static void setEnableItemNameColor(boolean enable)
-
-// 工具提示插入
-public static boolean isEnableTooltipInsert()
-public static void setEnableTooltipInsert(boolean enable)
-
-// 原版稀有度检查
-public static boolean isCheckVanillaRarity()
-public static void setCheckVanillaRarity(boolean check)
-
-// 跳过未配置物品
-public static boolean isSkipUnconfiguredItems()
-public static void setSkipUnconfiguredItems(boolean skip)
-
-// 缓存系统
-public static boolean isEnableCacheSystem()
-public static void setEnableCacheSystem(boolean enable)
-```
-
-##### 验证方法
-```java
-// 验证稀有度值是否有效
-public static boolean isValidRarity(int rarity)
-```
-
-### 14. EditModeManager (编辑模式管理类)
-**包路径**: `org.yanbwe.raritycore.edit.EditModeManager`
-
-#### 公共方法
-```java
-// 编辑模式控制
-public static boolean toggleEditMode()
-public static void setEditMode(boolean enabled)
-public static boolean isEditModeEnabled()
-
-// 稀有度等级操作
-public static void nextRarity()
-public static void previousRarity()
-public static void setRarity(int rarity)
-public static int getCurrentRarity()
-public static List<Integer> getAvailableRarities()
-
-// 物品稀有度修改 (仅客户端)
-@OnlyIn(Dist.CLIENT)
-public static boolean modifyItemRarity(ItemStack itemStack)
-
-// 重置编辑模式状态
-public static void reset()
-```
-
-### 15. RarityCoreCommands (命令工具类)
-**包路径**: `org.yanbwe.raritycore.command.RarityCoreCommands`
-
-#### 公共方法
-```java
-// 保存稀有度到配置文件 (供外部调用)
-public static void saveRarityToConfigPublic(String itemId, int rarity)
-```
-
-### 16. SyncBatchManager (同步批处理管理器)
-**包路径**: `org.yanbwe.raritycore.network.SyncBatchManager`
-
-#### 公共枚举
-```java
-// 同步优先级枚举
-public enum SyncPriority {
-    IMMEDIATE,    // 立即发送
-    HIGH,         // 高优先级
-    NORMAL,       // 正常优先级
-    LOW           // 低优先级
-}
-```
-
-#### 公共方法
-```java
-// 添加变更操作到批处理队列（默认正常优先级）
-public static boolean addOperation(ChangeOperation operation)
-
-// 添加变更操作到批处理队列（指定优先级）
-public static boolean addOperation(ChangeOperation operation, SyncPriority priority)
-
-// 获取并清空待处理的操作列表（按优先级排序）
-public static List<ChangeOperation> getAndClearPendingOperations()
-
-// 获取并清空待处理的操作列表
-public static List<ChangeOperation> getAndClearPendingOperations(boolean sortByPriority)
-
-// 获取当前待处理操作数量
-public static int getPendingOperationCount()
-
-// 清空所有待处理操作
-public static void clearAllOperations()
-
-// 合并重复操作以减少网络传输
-public static List<ChangeOperation> optimizeOperations(List<ChangeOperation> operations)
-
-// 获取批处理统计信息
-public static BatchStats getBatchStats()
-```
-
-### 17. NetworkRetryManager (网络重试管理器)
-**包路径**: `org.yanbwe.raritycore.network.NetworkRetryManager`
-
-#### 公共方法
-```java
-// 带重试机制的增量同步包发送
-public static void sendIncrementalSyncWithRetry(IncrementalSyncPacket packet)
-
-// 带重试机制的全量同步包发送
-public static void sendFullSyncWithRetry(RaritySyncPacket packet)
-
-// 发送包到特定玩家（带重试）
-public static <T> void sendToPlayerWithRetry(Object channel, T packet, ServerPlayer player)
-```
-
-### 18. DelayedSyncManager (延迟同步管理器)
-**包路径**: `org.yanbwe.raritycore.network.DelayedSyncManager`
-
-#### 公共方法
-```java
-// 调度延迟同步
-public static void scheduleDelayedSync()
-
-// 立即执行延迟同步（强制执行）
-public static void forceImmediateSync()
-
-// 关闭同步管理器
-public static void shutdown()
-
-// 检查是否有待处理的同步操作
-public static boolean hasPendingOperations()
-
-// 获取当前同步状态信息
-public static SyncStatus getStatus()
-```
-
-### 19. ImprovedRenderCacheManager (改进的渲染缓存管理器)
+### 15. ImprovedRenderCacheManager (改进的渲染缓存管理器)
 **包路径**: `org.yanbwe.raritycore.client.ImprovedRenderCacheManager`
 
 #### 公共方法
@@ -566,42 +438,36 @@ public static class CacheStats {
 }
 ```
 
-### 20. ConfigFileUtils (配置文件工具类)
-**包路径**: `org.yanbwe.raritycore.util.ConfigFileUtils`
-
-#### 公共方法
-```java
-// 确保目录存在
-public static boolean ensureDirectoryExists(Path directoryPath, String operationName)
-
-// 读取JSON配置文件
-public static JsonObject readJsonConfig(Path configFile, String operationName)
-
-// 写入JSON配置文件
-public static boolean writeJsonConfig(Path configFile, JsonObject jsonObject, String operationName)
-
-// 安全地读取并更新JSON配置文件
-public static boolean updateJsonConfig(Path configFile, JsonUpdater updater, String operationName)
-```
-
-#### 接口
-```java
-// JSON更新器函数式接口
-@FunctionalInterface
-public interface JsonUpdater {
-    void update(JsonObject jsonObject) throws Exception;
-}
-```
-
 ## 使用示例
 
-### 6. NBT匹配系统使用
+### 1. 基本稀有度查询
+```java
+import org.yanbwe.raritycore.registry.RarityRegistry;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+// 获取物品稀有度
+ItemStack diamondStack = new ItemStack(Items.DIAMOND);
+
+Integer rarity = RarityRegistry.getRarity(diamondStack);
+// 使用getRarity()方法获取的稀有度可能为null，或不在1~7的范围，请自行处理。
+if (rarity != null) {
+    System.out.println("Diamond rarity: " + rarity); // 输出: 4
+}
+
+// 获取标准化稀有度
+Integer normalizedRarity = RarityRegistry.getNormalizedRarity(diamondStack);
+// 使用getNormalizedRarity()方法获取的稀有度始终在1~7的范围，无需处理。
+System.out.println("Normalized rarity: " + normalizedRarity); // 输出: 4
+```
+
+### 2. NBT匹配系统使用
 ```java
 import org.yanbwe.raritycore.nbtmatching.NbtRarityMatcher;
 import org.yanbwe.raritycore.nbtmatching.NbtMatchRule;
 import net.minecraft.world.item.ItemStack;
 
-// 获取物品的NBT匹配稀有度
+// 获取物品的NBT匹配的稀有度
 ItemStack enchantedSword = player.getMainHandItem();
 Integer nbtRarity = NbtRarityMatcher.getNbtMatchedRarity(enchantedSword);
 
@@ -614,7 +480,7 @@ NbtRarityMatcher.registerRule(customRule);
 NbtRarityMatcher.reloadRules();
 ```
 
-### 7. 缓存系统使用
+### 3. 缓存系统使用
 ```java
 import org.yanbwe.raritycore.client.ImprovedRenderCacheManager;
 
@@ -626,23 +492,11 @@ ImprovedRenderCacheManager.CacheStats stats = ImprovedRenderCacheManager.getCach
 System.out.println("缓存命中率: " + stats.getHitRate() + "%");
 
 // 手动清理缓存
-ImprovedRenderCacheManager.smartCleanup();
+        ImprovedRenderCacheManager.smartCleanup();
 ```
 
-### 1. 基本稀有度查询
-```java
-import org.yanbwe.raritycore.registry.RarityRegistry;
-import net.minecraft.world.item.Items;
 
-// 获取物品稀有度
-Item diamond = Items.DIAMOND;
-Integer rarity = RarityRegistry.getRarity(diamond);
-if (rarity != null) {
-    System.out.println("Diamond rarity: " + rarity); // 输出: 4
-}
-```
-
-### 2. 颜色获取
+### 4. 颜色获取
 ```java
 import org.yanbwe.raritycore.util.RarityColorUtil;
 
@@ -652,21 +506,21 @@ ChatFormatting chatColor = RarityColorUtil.getRarityChatColor(rarityLevel);
 int argbColor = RarityColorUtil.getRarityArgbColor(rarityLevel);
 ```
 
-### 3. 配置管理
+### 5. 配置管理
 ```java
 import org.yanbwe.raritycore.config.ConfigManager;
 
 // 检查边框渲染是否启用
 if (ConfigManager.isEnableItemBorderRendering()) {
-    // 边框渲染已启用
-}
+        // 边框渲染已启用
+        }
 
 // 修改配置
-ConfigManager.setEnableItemNameColor(false);
+        ConfigManager.setEnableItemNameColor(false);
 ConfigManager.saveClientConfig(); // 保存到文件
 ```
 
-### 4. 编辑模式操作
+### 6. 编辑模式操作
 ```java
 import org.yanbwe.raritycore.edit.EditModeManager;
 import net.minecraft.world.item.ItemStack;
@@ -680,7 +534,7 @@ ItemStack itemStack = player.getMainHandItem();
 boolean success = EditModeManager.modifyItemRarity(itemStack);
 ```
 
-### 5. 配置文件操作
+### 7. 配置文件操作
 ```java
 import org.yanbwe.raritycore.util.ConfigFileUtils;
 import com.google.gson.JsonObject;
@@ -703,7 +557,9 @@ ConfigFileUtils.updateJsonConfig(configFile, jsonObject -> {
 7. 使用 `/raritycore config upgrade` 强制升级配置文件；
 8. NBT匹配系统具有最高优先级，会覆盖其他稀有度来源；
 9. 缓存系统默认启用，可通过配置文件禁用；
-10. NBT规则支持复杂的条件匹配，包括等于、包含、范围等条件。
+10. NBT规则支持复杂的条件匹配，包括等于、包含、范围等条件；
+11. **重要**：`getNormalizedRarity(Item item)` 不支持NBT匹配，如需NBT匹配请使用 `getNormalizedRarity(ItemStack itemStack)` 版本；
+12. ItemStack版本的API能够访问完整的稀有度信息源，包括NBT匹配、神化模组稀有度等。
 
 ## 依赖关系
 
