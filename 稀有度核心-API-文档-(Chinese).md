@@ -1,6 +1,6 @@
 # RarityCore API 文档
 
-**本文为1.20.1forge的raritycore编写**
+**本文为1201.7.2的raritycore编写**
 
 ## 主要API类
 
