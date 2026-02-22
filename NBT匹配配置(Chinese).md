@@ -220,6 +220,25 @@ NBT匹配系统允许通过物品的NBT数据来动态设置稀有度，提供�
   ]
 }
 ```
+#匹配TacZ的格洛克17
+```
+{
+  "item_id": "tacz:modern_kinetic_gun",
+  "conditions": [
+    {
+      "path": "GunId",
+      "type": "contains",
+      "substring": "tacz:glock_17",
+      "description": "需要用包含模式来匹配,使用相等模式会有神秘bug"
+    }
+  ],
+  "priority": 100,
+  "rarity": 7,
+  "enabled": true,
+  "fuzzyMatch": true,
+  "description": "匹配格洛克17"
+}
+```
 应用该配置后，所有不详旗帜都会被匹配成功，使其稀有度等级为4,而与其同id的白色旗帜不受影响。
 ## 注意事项
 1. 请让配置文件严格遵守JSON格式规范，如果格式错误则会跳过读取。
