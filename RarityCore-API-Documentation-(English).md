@@ -1,6 +1,6 @@
 # RarityCore API Documentation
 
-**This documentation is written for RarityCore 1.20.1 Forge**
+**This documentation is written for RarityCore 1201.7.2**
 
 ## Main API Classes
 
@@ -17,25 +17,25 @@ public static final ConcurrentHashMap<ResourceLocation, Integer> ITEM_RARITY_MAP
 
 ##### Rarity Registration and Management
 ```java
+// Obtain standardized item rarity (values less than 1 are treated as 1, and values greater than 7 are treated as 7. This method is recommended for obtaining rarity to simplify code)
+public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
+
+// Obtain the original rarity level of the item (the rarity of the item may not fall within the range of 1~7, and you need to handle these cases yourself when using this method)
+public static @NotNull Integer getRarity(@Nullable Item item)
+
 // Register item rarity
 public static void register(@Nullable Item item, int rarity, boolean syncToClients)
 
-// Unregister item rarity
+// Remove item rarity registration
 public static void unregister(@Nullable Item item, boolean syncToClients)
 
-// Get item rarity level
-public static @NotNull Integer getRarity(@Nullable Item item)
-
-// Get normalized item rarity (following inclusivity principle)
-public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
-
-// Get localized rarity tooltip string
+// Obtain the complete rarity tool tip string of the item (support localization)
 public static @NotNull String getLocalizedRarityTooltip(@Nullable Item item)
 
-// Check if item has rarity configuration
+// Check if the item has a rarity configuration
 public static boolean hasRarity(@Nullable Item item)
 
-// Get all registered item rarity mappings
+// Obtain all registered item rarity mappings
 public static Map<ResourceLocation, Integer> getAllRarities()
 ```
 
