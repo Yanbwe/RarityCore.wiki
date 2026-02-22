@@ -17,20 +17,20 @@ public static final ConcurrentHashMap<ResourceLocation, Integer> ITEM_RARITY_MAP
 
 ##### 稀有度注册与管理
 ```java
+// 获取标准化的物品稀有度（小于1的视为1，大于7的视为7，推荐使用这个方法来获取稀有度，以便简化代码）
+public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
+
+// 获取物品原始的稀有度等级（物品稀有度可能不在1~7的范围，使用该方法时你需要自行处理这些情况）
+public static @NotNull Integer getRarity(@Nullable Item item)
+
 // 注册物品稀有度
 public static void register(@Nullable Item item, int rarity, boolean syncToClients)
 
 // 删除物品稀有度注册
 public static void unregister(@Nullable Item item, boolean syncToClients)
 
-// 获取物品稀有度等级
-public static @NotNull Integer getRarity(@Nullable Item item)
-
 // 获取物品的完整稀有度工具提示字符串（支持本地化）
 public static @NotNull String getLocalizedRarityTooltip(@Nullable Item item)
-
-// 获取标准化的物品稀有度（遵循包容性原则）
-public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
 
 // 检查物品是否有稀有度配置
 public static boolean hasRarity(@Nullable Item item)
