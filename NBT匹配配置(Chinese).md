@@ -220,7 +220,7 @@ NBT匹配系统允许通过物品的NBT数据来动态设置稀有度，提供�
   ]
 }
 ```
-### 匹配TacZ的格洛克17
+### 示例4：匹配TacZ的格洛克17
 ```
 {
   "item_id": "tacz:modern_kinetic_gun",
