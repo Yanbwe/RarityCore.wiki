@@ -1,6 +1,6 @@
 # RarityCore API Documentation
 
-**This document is written for raritycore version 1201.8.2**
+**Written for RarityCore 1201.9.2**
 
 ## Main API Classes
 
@@ -11,62 +11,59 @@ Package path: `org.yanbwe.raritycore.registry.RarityRegistry`
 ```java
 // Item rarity mapping table
 public static final ConcurrentHashMap<ResourceLocation, Integer> ITEM_RARITY_MAP
+
+// Change operation buffer
+private static final List<ChangeOperation> CHANGE_OPERATIONS_BUFFER
 ```
 
 #### Public Methods
 
 ##### Rarity Registration and Management
 ```java
-// Get item stack rarity level (pass NBT data, perform NBT matching based on ID matching)
-// The rarity obtained using this method may be null or outside the range of 1~7. If using this method, you need to handle these situations yourself.
-public static @NotNull Integer getRarity(@Nullable ItemStack itemStack)
-
-// Get item rarity level (without NBT data, only ID matching)
-// The rarity obtained using this method may be null or outside the range of 1~7. If using this method, you need to handle these situations yourself.
-public static @NotNull Integer getRarity(@Nullable Item item)
-
-// Get standardized item rarity (without NBT data, only ID matching)
-// Standardization means: null is treated as 1, less than 1 is treated as 1, greater than 7 is treated as 7. It is recommended to use this method to get rarity to simplify code.
-public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
-
-// Get standardized item rarity (pass NBT data, perform NBT matching based on ID matching)
-// Standardization means: null is treated as 1, less than 1 is treated as 1, greater than 7 is treated as 7. It is recommended to use this method to get rarity to simplify code.
-public static @NotNull Integer getNormalizedRarity(@Nullable ItemStack itemStack)
-
 // Register item rarity (sync to clients by default)
 public static void register(@Nullable Item item, int rarity)
 
 // Register item rarity (can specify whether to sync to clients)
 public static void register(@Nullable Item item, int rarity, boolean syncToClients)
 
-// Unregister item rarity
+// Unregister item rarity registration
 public static void unregister(@Nullable Item item, boolean syncToClients)
 
-// Get complete rarity tooltip string for item (supports localization)
+// Get item stack rarity level (pass NBT data, match based on ID and then NBT)
+// Rarity obtained using this method may be null or outside the range of 1-7. If using this method, you need to handle these situations yourself.
+public static @NotNull Integer getRarity(@Nullable ItemStack itemStack)
+
+// Get item rarity level (without NBT data, only ID matching)
+// Rarity obtained using this method may be null or outside the range of 1-7. If using this method, you need to handle these situations yourself.
+public static @NotNull Integer getRarity(@Nullable Item item)
+
+// Get standardized item rarity (without NBT data, only ID matching)
+// Standardization means: null is treated as 1, less than 1 is treated as 1, greater than 7 is treated as 7. Recommended to use this method to get rarity for simplified code.
+public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
+
+// Get standardized item rarity (pass NBT data, match based on ID and then NBT)
+// Standardization means: null is treated as 1, less than 1 is treated as 1, greater than 7 is treated as 7. Recommended to use this method to get rarity for simplified code.
+public static @NotNull Integer getNormalizedRarity(@Nullable ItemStack itemStack)
+
+// Get complete localized rarity tooltip string for items (supports localization)
 public static @NotNull String getLocalizedRarityTooltip(@Nullable Item item)
-
-// Check if item has rarity configuration
-public static boolean hasRarity(@Nullable Item item)
-
-// Get all registered item rarity mappings
-public static Map<ResourceLocation, Integer> getAllRarities()
 ```
 
 ##### Network Synchronization
 ```java
-// Sync rarity data to all clients (full sync)
+// Synchronize all rarity data to clients (full synchronization)
 public static void syncRarityToClients()
 
-// Sync rarity data to all clients with retry mechanism
+// Synchronize all rarity data to clients with retry mechanism (full synchronization)
 public static void syncRarityToClientsWithRetry()
 
-// Sync incremental changes to all clients
+// Synchronize incremental changes to clients
 public static void syncIncrementalChangesToClients()
 
-// Sync incremental changes to all clients with retry mechanism
+// Synchronize incremental changes to clients with retry mechanism
 public static void syncIncrementalChangesToClientsWithRetry()
 
-// Get current number of operations in change buffer
+// Get the number of operations in current change buffer
 public static int getPendingChangeCount()
 
 // Clear change buffer
@@ -87,11 +84,11 @@ public static int getRarityArgbColor(int rarity)
 
 **Rarity Color Mapping**:
 - 1 (Common): White (WHITE) - 0xFFA0A0A0
-- 2 (Uncommon): Green (GREEN) - 0xFF00AA00
-- 3 (Rare): Dark Aqua (DARK_AQUA) - 0xFF00AAAA
+- 2 (Rare): Green (GREEN) - 0xFF00AA00
+- 3 (Uncommon): Dark Aqua (DARK_AQUA) - 0xFF00AAAA
 - 4 (Epic): Light Purple (LIGHT_PURPLE) - 0xFFC870FF
 - 5 (Legendary): Gold (GOLD) - 0xFFFFAA00
-- 6 (Mythical): Red (RED) - 0xFFFF5555
+- 6 (Mythic): Red (RED) - 0xFFFF5555
 - 7 (Unique): Dark Red (DARK_RED) - 0xFFAA0000
 
 ### 3. RarityValidator (Validation Utility Class)
@@ -156,7 +153,7 @@ public static Path getFinalRarityConfigFolderPath()
 public static boolean isEnableItemBorderRendering()
 public static void setEnableItemBorderRendering(boolean enable)
 
-// Item border style (0: Hollow, 1: Solid)
+// Item border style (0: hollow, 1: solid)
 public static int getItemBorderStyle()
 public static void setItemBorderStyle(int style)
 
@@ -172,16 +169,6 @@ public static void setEnableItemNameColor(boolean enable)
 public static boolean isEnableTooltipInsert()
 public static void setEnableTooltipInsert(boolean enable)
 
-// Get whether tooltip insertion is enabled
-public static boolean isEnableTooltipInsert()
-
-// Set whether tooltip insertion is enabled
-public static void setEnableTooltipInsert(boolean enable)
-
-// Vanilla rarity check
-public static boolean isCheckVanillaRarity()
-public static void setCheckVanillaRarity(boolean check)
-
 // Skip unconfigured items
 public static boolean isSkipUnconfiguredItems()
 public static void setSkipUnconfiguredItems(boolean skip)
@@ -189,6 +176,29 @@ public static void setSkipUnconfiguredItems(boolean skip)
 // Cache system
 public static boolean isEnableCacheSystem()
 public static void setEnableCacheSystem(boolean enable)
+```
+
+##### Star Display Configuration
+```java
+// Star display master switch
+public static boolean isEnableStarDisplay()
+public static void setEnableStarDisplay(boolean enable)
+
+// Star display mode
+public static String getStarMode()
+public static void setStarMode(String mode)
+
+// Repeat mode character
+public static String getRepeatCharacter()
+public static void setRepeatCharacter(String character)
+
+// Custom mode string mapping
+public static Map<Integer, String> getCustomStarStrings()
+public static void setCustomStarStrings(Map<Integer, String> strings)
+
+// Get custom string for specified rarity
+public static String getCustomStarString(int rarity)
+public static void setCustomStarString(int rarity, String string)
 ```
 
 ##### Validation Methods
@@ -214,6 +224,11 @@ public static void setRarity(int rarity)
 public static int getCurrentRarity()
 public static List<Integer> getAvailableRarities()
 
+// Delete mode operations
+public static boolean toggleDeleteMode()
+public static void setDeleteMode(boolean enabled)
+public static boolean isDeleteModeEnabled()
+
 // Modify item rarity (client-side only)
 // Note: This method can only be called in client environment
 @OnlyIn(Dist.CLIENT)
@@ -223,19 +238,86 @@ public static boolean modifyItemRarity(ItemStack itemStack)
 public static void reset()
 ```
 
-### 6. RarityCoreCommands (Command Utility Class)
-**Package path**: `org.yanbwe.raritycore.command.RarityCoreCommands`
+### 6. Command System
 
-#### Public Methods
-```java
-// Save rarity to configuration file (for external calls)
-public static void saveRarityToConfigPublic(String itemId, int rarity)
+RarityCore provides a rich command system for managing and debugging rarity configurations.
+
+#### 6.1 Rarity Management Commands
+**Package path**: `org.yanbwe.raritycore.command.RarityManagementCommands`
+
+```bash
+# Set hand item rarity
+/raritycore sethand <rarity>
+
+# Remove hand item rarity
+/raritycore removehand
+
+# Set specified item rarity
+/raritycore setrarity <item_id> <rarity>
+
+# Remove specified item rarity
+/raritycore removerarity <item_id>
+```
+
+#### 6.2 Configuration Management Commands
+**Package path**: `org.yanbwe.raritycore.command.ConfigManagementCommands`
+
+```bash
+# Reload rarity data
+/raritycore reload
+
+# Show configuration version information
+/raritycore config version
+
+# Force upgrade configuration files
+/raritycore config upgrade
+
+# Reload client configuration
+/raritycore-client reload
+```
+
+#### 6.3 Export Management Commands
+**Package path**: `org.yanbwe.raritycore.command.ExportManagementCommands`
+
+```bash
+# Export all rarity data
+/raritycore export all
+
+# Export all mod rarity data
+/raritycore export all-mod
+
+# Export specified mod rarity data
+/raritycore export mod <modid>
+
+# Show rarity configuration details
+/raritycore details
+
+# Show NBT matching configuration details
+/raritycore details nbt
+```
+
+#### 6.4 Utility Commands
+**Package path**: `org.yanbwe.raritycore.command.UtilityCommands`
+
+```bash
+# Edit mode control
+/raritycore edit enable
+/raritycore edit disable
+/raritycore edit toggle
+/raritycore edit status
+
+# Performance statistics
+/raritycore perf stats
+/raritycore perf optimize
+
+# Texture border toggle
+/raritycore-client texture toggle
 ```
 
 ### 7. SyncBatchManager (Synchronization Batch Manager)
 **Package path**: `org.yanbwe.raritycore.network.SyncBatchManager`
 
-#### Public Enum
+#### Public Enums
 ```java
 // Synchronization priority enum
 public enum SyncPriority {
@@ -248,10 +330,10 @@ public enum SyncPriority {
 
 #### Public Methods
 ```java
-// Add operation to batch queue (normal priority by default)
+// Add change operation to batch queue (normal priority by default)
 public static boolean addOperation(ChangeOperation operation)
 
-// Add operation to batch queue (specify priority)
+// Add change operation to batch queue (specify priority)
 public static boolean addOperation(ChangeOperation operation, SyncPriority priority)
 
 // Get and clear pending operations list (sorted by priority)
@@ -269,7 +351,7 @@ public static void clearAllOperations()
 // Merge duplicate operations to reduce network transmission
 public static List<ChangeOperation> optimizeOperations(List<ChangeOperation> operations)
 
-// Get batch statistics
+// Get batch statistics information
 public static BatchStats getBatchStats()
 ```
 
@@ -314,13 +396,13 @@ public static SyncStatus getStatus()
 
 #### Public Methods
 ```java
-// Get NBT-matched rarity for item (with cache)
+// Get NBT matched rarity for items (with cache)
 public static Integer getNbtMatchedRarity(ItemStack itemStack)
 
-// Calculate rarity directly (without cache, for internal cache calls)
+// Calculate rarity directly (without cache, for internal cache use)
 public static Integer calculateWithoutCache(ItemStack itemStack)
 
-// Register matching rule
+// Register matching rules
 public static void registerRule(NbtMatchRule rule)
 
 // Clear all rules for specified item ID
@@ -335,8 +417,14 @@ public static Map<ResourceLocation, Integer> getRuleStatistics()
 // Validate rule validity
 public static boolean validateRule(NbtMatchRule rule)
 
-// Get total rule count
+// Get rule count
 public static int getRuleCount()
+
+// Get rule cache (for synchronization use only)
+public static Map<ResourceLocation, List<NbtMatchRule>> getRulesCacheForSync()
+
+// Clear all rules (for synchronization use only)
+public static void clearAllRules()
 ```
 
 ### 11. NbtCondition (NBT Condition Interface)
@@ -402,28 +490,57 @@ public static boolean writeJsonConfig(Path configFile, JsonObject jsonObject, St
 public static boolean updateJsonConfig(Path configFile, JsonUpdater updater, String operationName)
 ```
 
-### 15. ImprovedRenderCacheManager (Improved Render Cache Manager)
-**Package path**: `org.yanbwe.raritycore.client.ImprovedRenderCacheManager`
+### 15. DualCacheManager (Dual Cache Management System)
+**Package path**: `org.yanbwe.raritycore.cache.DualCacheManager`
 
 #### Public Methods
 ```java
-// Smart cache preload
-public static void smartPreloadCache()
+// Initialize dual cache system
+public static void initialize()
 
-// Get cache statistics
+// Get cached rarity
+public static Integer getCachedRarity(ItemStack itemStack)
+
+// Cache rarity
+public static void cacheRarity(ItemStack itemStack, Integer rarity)
+
+// Handle configuration reload
+public static void handleConfigReload()
+
+// Get cache statistics information
+public static CacheStatistics getStatistics()
+
+// Get cache configuration instance
+public static CacheConfig getConfig()
+```
+
+#### Cache Statistics Class
+```java
+public static class CacheStatistics {
+    public long getIdCacheSize()
+    public long getNbtCacheSize()
+    public double getIdHitRate()
+    public double getNbtHitRate()
+    public double getOverallHitRate()
+}
+```
+
+### 16. RenderCacheManager (Rendering Cache Manager)
+**Package path**: `org.yanbwe.raritycore.client.RenderCacheManager`
+
+#### Public Methods
+```java
+// Get cache statistics information
 public static CacheStats getCacheStats()
 
-// Cache health check
-public static void checkCacheHealth()
-
-// Get cached rarity for item stack
-public static Integer getCachedItemStackRarity(ItemStack itemStack)
+// Get cached rarity
+public static Integer getCachedRarity(ItemStack itemStack)
 
 // Cache item stack rarity
 public static void cacheItemStackRarity(ItemStack itemStack, Integer rarity)
 
-// Smart cache cleanup
-public static void smartCleanup()
+// Clear all cache
+public static void clearAllCache()
 ```
 
 #### Cache Statistics Class
@@ -446,56 +563,95 @@ import org.yanbwe.raritycore.registry.RarityRegistry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-// Get item rarity
+// Get item rarity (supports NBT matching)
 ItemStack diamondStack = new ItemStack(Items.DIAMOND);
 
 Integer rarity = RarityRegistry.getRarity(diamondStack);
-// The rarity obtained using getRarity() method may be null or outside the range of 1~7, please handle it yourself.
-if (rarity != null) {
-    System.out.println("Diamond rarity: " + rarity); // Output: 4
-}
+// Rarity acquisition follows priority: NBT matching > Apotheosis mod > This mod configuration > Vanilla mapping
+System.out.println("Diamond rarity: " + rarity);
 
-// Get standardized rarity
+// Get standardized rarity (recommended to use)
 Integer normalizedRarity = RarityRegistry.getNormalizedRarity(diamondStack);
-// The rarity obtained using getNormalizedRarity() method is always within the range of 1~7, no handling required.
-System.out.println("Normalized rarity: " + normalizedRarity); // Output: 4
+// Standardized rarity is always within 1-7 range, no additional processing needed
+System.out.println("Normalized rarity: " + normalizedRarity);
 ```
 
-### 2. NBT Matching System Usage
+### 2. Rarity Registration and Management
+```java
+import org.yanbwe.raritycore.registry.RarityRegistry;
+import net.minecraft.world.item.Items;
+
+// Register item rarity
+RarityRegistry.register(Items.DIAMOND, 4); // Set diamond to epic level
+
+// Unregister item rarity
+RarityRegistry.unregister(Items.DIAMOND, true); // Remove and sync to clients
+
+// Get localized tooltip
+String tooltip = RarityRegistry.getLocalizedRarityTooltip(Items.DIAMOND);
+System.out.println(tooltip); // Output similar to: "Epic ⭐⭐⭐⭐"
+```
+
+### 3. NBT Matching System Usage
 ```java
 import org.yanbwe.raritycore.nbtmatching.NbtRarityMatcher;
 import org.yanbwe.raritycore.nbtmatching.NbtMatchRule;
+import org.yanbwe.raritycore.nbtmatching.NbtCondition;
 import net.minecraft.world.item.ItemStack;
 
-// Get NBT-matched rarity for item
+// Get NBT matched rarity for items
 ItemStack enchantedSword = player.getMainHandItem();
 Integer nbtRarity = NbtRarityMatcher.getNbtMatchedRarity(enchantedSword);
 
 // Create custom matching rule
-NbtMatchRule customRule = new NbtMatchRule();
-// Configure rule...
-NbtRarityMatcher.registerRule(customRule);
+NbtMatchRule.Builder ruleBuilder = NbtMatchRule.builder()
+    .itemId(new ResourceLocation("minecraft", "diamond_sword"))
+    .priority(100)
+    .rarity(6) // Mythic level
+    .fuzzyMatch(true); // Fuzzy matching
+
+// Add matching conditions
+List<NbtCondition> conditions = new ArrayList<>();
+conditions.add(NbtCondition.exists("Enchantments"));
+conditions.add(NbtCondition.range("Damage", 0, 500));
+
+ruleBuilder.conditions(conditions);
+NbtMatchRule customRule = ruleBuilder.build();
+
+// Register and validate rule
+if (NbtRarityMatcher.validateRule(customRule)) {
+    NbtRarityMatcher.registerRule(customRule);
+}
 
 // Reload all NBT rules
 NbtRarityMatcher.reloadRules();
 ```
 
-### 3. Cache System Usage
+### 4. Cache System Usage
 ```java
-import org.yanbwe.raritycore.client.ImprovedRenderCacheManager;
+import org.yanbwe.raritycore.cache.DualCacheManager;
+import org.yanbwe.raritycore.client.RenderCacheManager;
 
-// Smart cache preload
-ImprovedRenderCacheManager.smartPreloadCache();
+// Initialize dual cache system
+DualCacheManager.initialize();
 
-// Get cache statistics
-ImprovedRenderCacheManager.CacheStats stats = ImprovedRenderCacheManager.getCacheStats();
-System.out.println("Cache hit rate: " + stats.getHitRate() + "%");
+// Get cache statistics information
+DualCacheManager.CacheStatistics dualStats = DualCacheManager.getStatistics();
+System.out.println("ID cache size: " + dualStats.getIdCacheSize());
+System.out.println("NBT cache size: " + dualStats.getNbtCacheSize());
+System.out.println("Overall hit rate: " + dualStats.getOverallHitRate() + "%");
 
-// Manual cache cleanup
-ImprovedRenderCacheManager.smartCleanup();
+// Use rendering cache
+ItemStack itemStack = player.getMainHandItem();
+Integer cachedRarity = RenderCacheManager.getCachedRarity(itemStack);
+if (cachedRarity == null) {
+    // Cache miss, get from registry and cache
+    cachedRarity = RarityRegistry.getRarity(itemStack);
+    RenderCacheManager.cacheItemStackRarity(itemStack, cachedRarity);
+}
 ```
 
-### 4. Color Retrieval
+### 5. Color Acquisition
 ```java
 import org.yanbwe.raritycore.util.RarityColorUtil;
 
@@ -503,66 +659,128 @@ import org.yanbwe.raritycore.util.RarityColorUtil;
 int rarityLevel = 5; // Legendary level
 ChatFormatting chatColor = RarityColorUtil.getRarityChatColor(rarityLevel);
 int argbColor = RarityColorUtil.getRarityArgbColor(rarityLevel);
+
+System.out.println("Chat format color: " + chatColor);
+System.out.println("ARGB color value: " + String.format("0x%08X", argbColor));
 ```
 
-### 5. Configuration Management
+### 6. Configuration Management
 ```java
 import org.yanbwe.raritycore.config.ConfigManager;
 
-// Check if border rendering is enabled
+// Check and modify rendering configuration
 if (ConfigManager.isEnableItemBorderRendering()) {
-    // Border rendering is enabled
+    System.out.println("Border rendering enabled");
 }
 
-// Modify configuration
 ConfigManager.setEnableItemNameColor(false);
-ConfigManager.saveClientConfig(); // Save to file
+ConfigManager.setItemBorderStyle(1); // Solid border
+ConfigManager.setEnableStarDisplay(true); // Enable star display
+ConfigManager.setStarMode("custom"); // Use custom mode
+
+// Save configuration to file
+ConfigManager.saveClientConfig();
 ```
 
-### 6. Edit Mode Operations
+### 7. Edit Mode Operations
 ```java
 import org.yanbwe.raritycore.edit.EditModeManager;
 import net.minecraft.world.item.ItemStack;
 
 // Enable edit mode and set rarity
 EditModeManager.setEditMode(true);
-EditModeManager.setRarity(6); // Set to Mythical level
+EditModeManager.setRarity(6); // Set to mythic level
 
-// Modify item rarity (client environment)
+// Switch to delete mode
+EditModeManager.toggleDeleteMode();
+
+// Modify item rarity (client-side only)
 ItemStack itemStack = player.getMainHandItem();
 boolean success = EditModeManager.modifyItemRarity(itemStack);
+if (success) {
+    System.out.println("Item rarity modified successfully");
+}
+
+// Get current status
+System.out.println("Edit mode: " + EditModeManager.isEditModeEnabled());
+System.out.println("Current rarity: " + EditModeManager.getCurrentRarity());
+System.out.println("Delete mode: " + EditModeManager.isDeleteModeEnabled());
 ```
 
-### 7. Configuration File Operations
+### 8. Command System Usage
 ```java
-import org.yanbwe.raritycore.util.ConfigFileUtils;
-import com.google.gson.JsonObject;
+// Use the following commands in game:
 
-// Safely update configuration file
-Path configFile = Paths.get("config/example.json");
-ConfigFileUtils.updateJsonConfig(configFile, jsonObject -> {
-    jsonObject.addProperty("custom_setting", "value");
-}, "Example Operation");
+// Rarity management
+// /raritycore sethand 5          # Set hand item to legendary level
+// /raritycore setrarity minecraft:diamond 4  # Set diamond to epic level
+
+// Configuration management
+// /raritycore reload             # Reload configuration
+// /raritycore config version     # View configuration version
+
+// Export functionality
+// /raritycore export all         # Export all rarity data
+// /raritycore export mod minecraft  # Export Minecraft mod data
+
+// Edit mode
+// /raritycore edit enable        # Enable edit mode
+// /raritycore edit status        # View edit mode status
+
+// Performance monitoring
+// /raritycore perf stats         # View performance statistics
+// /raritycore perf optimize      # Trigger performance optimization
 ```
 
 ## Important Notes
 
-1. `EditModeManager.modifyItemRarity()` can only be called in client environment;
-2. Rarity changes will automatically sync to all clients;
-3. Configuration changes require calling `saveClientConfig()` or `saveServerConfig()` to save to file;
-4. `getLocalizedRarityTooltip()` method returns fully localized tooltip string, can be used directly for display;
-5. Configuration files will automatically undergo version control and upgrades when mod version changes;
-6. Use `/raritycore config version` to view current configuration version information;
-7. Use `/raritycore config upgrade` to force upgrade configuration files;
-8. NBT matching system has highest priority and will override other rarity sources;
-9. Cache system is enabled by default, can be disabled through configuration file;
-10. NBT rules support complex condition matching, including equals, contains, range and other conditions;
-11. **Important**: `getNormalizedRarity(Item item)` does not support NBT matching. For NBT matching, please use `getNormalizedRarity(ItemStack itemStack)` version;
-12. ItemStack version of API can access complete rarity information sources, including NBT matching, Apotheosis mod rarity, etc.
+### Core Features
+1. **Rarity Priority**: NBT matching > Apotheosis mod rarity > This mod configuration > Vanilla rarity mapping
+2. **Standardized Processing**: All `getNormalizedRarity` methods automatically handle boundary values (<1 becomes 1, >7 becomes 7)
+3. **Network Synchronization**: Rarity changes automatically synchronize to all clients
+4. **Localization Support**: Tooltips and UI elements support multilingual localization
+
+### API Usage Points
+1. `EditModeManager.modifyItemRarity()` can only be called in client environment
+2. Configuration changes need to call `saveClientConfig()` to persist to file
+3. `getLocalizedRarityTooltip()` returns complete localized tooltip string
+4. ItemStack version of API supports complete rarity information sources, including NBT matching
+5. Item version of API only supports basic rarity queries, excluding NBT matching
+
+### Configuration Management
+1. Configuration files support automatic version control and upgrades
+2. Use `/raritycore config version` to view current configuration version
+3. Use `/raritycore config upgrade` to force upgrade configuration files
+4. Client and server configurations are managed independently
+
+### Cache System
+1. Dual cache system enabled by default: ID cache (permanent) + NBT cache (LRU)
+2. Cache system can be disabled through configuration file
+3. Cache automatically refreshed when configuration changes
+4. Provides detailed cache statistics information
+
+### NBT Matching System
+1. NBT matching has highest priority
+2. Supports multiple matching conditions: equals, exists, range, contains, etc.
+3. Supports precise matching and fuzzy matching modes
+4. Rules support priority sorting
+5. Provides rule validation and statistics functionality
+
+### Command System
+1. Most commands require OP permission (permission level 2)
+2. Client commands don't require special permissions
+3. Supports batch operations and data export
+4. Provides performance monitoring and debugging functionality
+
+### Compatibility
+1. Supports Apotheosis mod rarity mapping
+2. Supports Sophisticated Core compatibility
+3. Supports Refined Storage integration
+4. Provides Mixin extension points for other mod integration
 
 ## Dependencies
 
-To use these APIs, add dependency in `mods.toml`:
+To use these APIs, add dependencies in `mods.toml`:
 ```toml
 [[dependencies.your_mod]]
     modId="raritycore"

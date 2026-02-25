@@ -4,80 +4,77 @@ The client configuration file is located at:
 
 `config/raritycore/client.json`
 
-## Configuration Options
+## Configuration Option Descriptions
 
-### 1. enableItemBorderRendering
+### 1.  enableItemBorderRendering
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable the item border feature
+- **Description**: Whether to enable the item frame feature
 
-### 2. itemBorderStyle
+### 2.  itemBorderStyle
 - **Type**: Integer
 - **Default**: 1
-- **Description**: Controls the style of item borders (only effective when texture border is disabled)
+- **Description**: Controls the style of item frames (only takes effect when texture frames are not enabled)
   - `0`: Hollow border
-  - `1`: Solid fill
+  - `1`: Solid Fill
 
-### 3. useTextureBorder
+### 3.  useTextureBorder
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to use texture borders, will use custom textures to render borders when enabled
+- **Description**: Whether to use texture borders. When enabled, custom textures will be used to render borders
 
-### 4. enableItemNameColor
+### 4.  enableItemNameColor
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable item name color feature, changes item name color according to item rarity
+- **Description**: Whether to enable the item name color change feature, which changes the color of item names based on the rarity of the items
 
-### 5. enableTooltipInsert
+### 5.  enableTooltipInsert
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable tooltip insertion feature, displays rarity information in item tooltips
+- **Description**: Whether to enable the tool tip insertion feature, which displays rarity information in item tips
 
-### 6. enableCacheSystem
+### 6.  skipUnconfiguredItems
+- **Type**: Boolean
+- **Default**: false
+- **Description**: Whether to skip rendering items without configured rarity. When enabled, only items with configured rarity will be displayed
+
+### 7.  enableCacheSystem
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable the cache system. Disable this if you encounter conflicts with other optimization mods
+- **Description**: Whether to enable the caching system. If there is a conflict with other optimization mods, please disable this option
+
+### 8.  starDisplay (Star Display Configuration)
+- **Type**: Object
+- **Description**: Controls the display method of rarity stars
+
+  Sub-configuration items:
+  - `enabled`: Whether to enable star display (Boolean value, default true)
+  - `mode`: Display mode, selectable from "repeat" (repeat) or "custom" (custom)
+  - `repeat.character`: The character used in repeat mode (default "⭐")
+  - `custom.strings`: Rarity string mapping in custom mode
 
 ### How to Apply Configuration
-#### Method 1: Restart the game
 
-#### Method 2: Using Command
-Send the following command in-game to immediately reload the client configuration:
-```
-/raritycore-client reload
-```
+#### Method 1: Restart the game
+Restart the game after modifying the configuration file.
+
+#### Method 2: Using Commands
+
+`/raritycore-client reload`
 
 ### Texture Border Configuration
-If texture borders are enabled (useTextureBorder=true), you need to prepare the corresponding texture files:
+If the texture border is enabled (useTextureBorder=true), corresponding texture files need to be prepared:
 - Texture file path: `assets/raritycore/textures/border/`
-- Texture file naming: `rarity_1.png` to `rarity_7.png`, corresponding to 7 rarity levels
+- Texture file naming: `rarity_1.png` to `rarity_7.png`, corresponding to 7 levels of rarity
 - Texture size: 16x16 pixels
 
-You can use the following command to toggle the texture border enable/disable state:
-```
-/raritycore-client texture toggle
-```
-
-### Cache System Control Commands
-The cache system can be controlled through the following commands:
+### Cache System-Related Information Commands
+The status of the caching system can be viewed using the following command:
 
 ```
-/raritycore-client cache enable    # Enable cache system
-/raritycore-client cache disable   # Disable cache system
-/raritycore-client cache toggle    # Toggle cache system state
+/raritycore-client cache stats     # Displays cache statistics
+/raritycore-client cache clear # Clear the cache
 ```
-
-**When to disable cache system:**
-- When experiencing conflicts with other optimization mods
-- When encountering memory issues
-- When cache performance statistics show poor hit rates
-- For troubleshooting rendering issues
-
-### Configuration Version Management
-The mod automatically manages configuration versions. When new configuration options are added, the system will automatically upgrade existing configuration files to the latest version, preserving existing settings while adding new options with their default values.
 
 ### Notes
-If the configuration file becomes corrupted, you can delete the configuration file and restart the game to regenerate a default configuration file.
-
-### Star Display
-Star symbols are now permanently enabled in tooltips and cannot be configured. The default star emoji "⭐" will always be displayed.
+If the configuration file is corrupted or outdated, you can delete it and then reload the configuration to generate a default configuration again
