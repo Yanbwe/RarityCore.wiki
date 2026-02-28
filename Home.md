@@ -9,6 +9,16 @@ Welcome to the RarityCore wiki!
 _本页面被查看次数：_![](https://w.saobby.com/w/48xdziv6)  
 _看过的ip数_：![](https://w.saobby.com/w/ml5i4tse)
 
+## 兼容性问题及其解决方法 / Compatibility issues and their solutions
+
+RarityCore与某些模组安装时，会导致功能异常，甚至游戏崩溃，这里列出了它们，并提供了解决方法。
+
+When RarityCore is installed alongside certain mods, it may cause functional anomalies or even game crashes. These mods are listed here, along with their respective solutions.
+
+url：  
+[中文](https://github.com/Yanbwe/RarityCore/wiki/%E6%A8%A1%E7%BB%84%E5%85%BC%E5%AE%B9%E6%80%A7%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95%EF%BC%88Chinese%EF%BC%89)
+[English](https://github.com/Yanbwe/RarityCore/wiki/Compatibility-issues-and-their-solutions-(English))
+
 ## 设定稀有度/Set Rarity
 模组有 id匹配 和 nbt匹配 两种方式来设定物品的稀有度，你需要查看不同的文档来学习用法。(Tips：内含本模组添加的指令的相关信息)
 
