@@ -1,80 +1,123 @@
-# Client Configuration Instructions
+# Client Configuration Guide
 
-The client configuration file is located at:
+Client configuration file is located at:
 
 `config/raritycore/client.json`
 
-## Configuration Option Descriptions
+## Configuration Options
 
-### 1.  enableItemBorderRendering
+### 1. enableItemBorderRendering
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable the item frame feature
+- **Description**: Whether to enable item border rendering
 
-### 2.  itemBorderStyle
+### 2. itemBorderStyle
 - **Type**: Integer
-- **Default**: 1
-- **Description**: Controls the style of item frames (only takes effect when texture frames are not enabled)
+- **Default**: 0
+- **Description**: Controls the item border style (only effective when texture border is disabled)
   - `0`: Hollow border
-  - `1`: Solid Fill
+  - `1`: Solid fill
 
-### 3.  useTextureBorder
+### 3. useTextureBorder
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to use texture borders. When enabled, custom textures will be used to render borders
+- **Description**: Whether to use texture borders. When enabled, custom textures will be used for border rendering
 
-### 4.  enableItemNameColor
+### 4. enableItemNameColor
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable the item name color change feature, which changes the color of item names based on the rarity of the items
+- **Description**: Whether to enable item name coloring. Changes item name color based on rarity
 
-### 5.  enableTooltipInsert
+### 5. enableTooltipInsert
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable the tool tip insertion feature, which displays rarity information in item tips
+- **Description**: Whether to enable tooltip insertion. Displays rarity information in item tooltips
 
-### 6.  skipUnconfiguredItems
+### 6. checkVanillaRarity
+- **Type**: Boolean
+- **Default**: true
+- **Description**: Whether to check vanilla rarity and map it to RarityCore's rarity system
+
+### 7. skipUnconfiguredItems
 - **Type**: Boolean
 - **Default**: false
-- **Description**: Whether to skip rendering items without configured rarity. When enabled, only items with configured rarity will be displayed
+- **Description**: Whether to skip rendering of items without configured rarity. When enabled, only items with configured rarity will be displayed
 
-### 7.  enableCacheSystem
+### 8. enableCacheSystem
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable the caching system. If there is a conflict with other optimization mods, please disable this option
+- **Description**: Whether to enable the cache system. Disable this option if conflicts with other optimization mods occur
 
-### 8.  starDisplay (Star Display Configuration)
+### 9. starDisplay (Star Display Configuration)
 - **Type**: Object
-- **Description**: Controls the display method of rarity stars
+- **Description**: Controls how rarity stars are displayed
 
-  Sub-configuration items:
-  - `enabled`: Whether to enable star display (Boolean value, default true)
-  - `mode`: Display mode, selectable from "repeat" (repeat) or "custom" (custom)
-  - `repeat.character`: The character used in repeat mode (default "⭐")
-  - `custom.strings`: Rarity string mapping in custom mode
+  Sub-options:
+  - `enabled`: Whether to enable star display (Boolean, default: true)
+  - `mode`: Display mode, either "repeat" or "custom"
+  - `repeat.character`: Character used in repeat mode (default: "★")
+  - `custom.strings`: Custom rarity string mapping for custom mode (levels 1-7)
+  - `custom.specialRarityTexts`: Special rarity text mapping (above level 7, user-defined)
 
-### How to Apply Configuration
+#### starDisplay Configuration Example
 
-#### Method 1: Restart the game
+```json
+{
+  "starDisplay": {
+    "enabled": true,
+    "mode": "repeat",
+    "repeat": {
+      "character": "★"
+    },
+    "custom": {
+      "strings": {
+        "1": "★",
+        "2": "★★",
+        "3": "★★★",
+        "4": "★★★★",
+        "5": "★★★★★",
+        "6": "★★★★★★",
+        "7": "★★★★★★★",
+        "8": "XXXXXXXXXX"
+      },
+      "specialRarityTexts": {
+        "8": "Mythic",
+        "9": "Genesis",
+        "10": "Endless"
+      }
+    }
+  }
+}
+```
+
+## How to Apply Configuration
+
+### Method 1: Restart Game
 Restart the game after modifying the configuration file.
 
-#### Method 2: Using Commands
+### Method 2: Use Command
 
-`/raritycore-client reload`
+```
+/raritycore-client reload
+```
 
-### Texture Border Configuration
-If the texture border is enabled (useTextureBorder=true), corresponding texture files need to be prepared:
+## Texture Border Configuration
+
+If texture border is enabled (useTextureBorder=true), corresponding texture files need to be prepared:
 - Texture file path: `assets/raritycore/textures/border/`
-- Texture file naming: `rarity_1.png` to `rarity_7.png`, corresponding to 7 levels of rarity
+- Texture file naming: `rarity_1.png` to `rarity_7.png`, corresponding to 7 rarity levels
 - Texture size: 16x16 pixels
 
-### Cache System-Related Information Commands
-The status of the caching system can be viewed using the following command:
+## Cache System Related Commands
+
+Cache system status can be viewed using the following commands:
 
 ```
-/raritycore-client cache stats     # Displays cache statistics
-/raritycore-client cache clear # Clear the cache
+/raritycore-client cache stats     # Display cache statistics
+/raritycore-client cache clear     # Clear cache
 ```
 
-### Notes
-If the configuration file is corrupted or outdated, you can delete it and then reload the configuration to generate a default configuration again
+## Notes
+
+If the configuration file is corrupted or outdated, you can delete it and reload the configuration to regenerate a default one.
+

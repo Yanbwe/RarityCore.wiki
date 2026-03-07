@@ -1,8 +1,8 @@
-# Server Configuration Instructions
+# Server Configuration Guide
 
 ## Configuration File Location
 
-The server configuration file is located at:
+Server configuration file is located at:
 ```
 config/raritycore/server.json
 ```
@@ -12,52 +12,60 @@ config/raritycore/server.json
 ### checkVanillaRarity
 - **Type**: Boolean
 - **Default**: `true`
-- **Description**: Controls whether to check the rarity of vanilla items and map them to the RarityCore rarity system
-- **Effect**: When enabled, items with vanilla Rare/Epic quality will be automatically assigned a corresponding RarityCore rarity level
-
-### skipUnconfiguredItems
-- **Type**: Boolean
-- **Default**: `false`
-- **Description**: Controls whether to skip processing items without rarity configuration
-- **Effect**: When enabled, items without explicit rarity configuration will be ignored during the rendering and synchronization processes
+- **Description**: Controls whether to check vanilla item rarity and map it to RarityCore's rarity system
+- **Effect**: When enabled, items with vanilla Rare/Epic quality will automatically be assigned corresponding RarityCore rarity levels
 
 ### checkApotheosisRarity
 - **Type**: Boolean
 - **Default**: `true`
-- **Description**: Controls whether to check Apotheosis mod rarity and map it to the RarityCore rarity system
-- **Effect**: When enabled, items with Apotheosis rarity will be automatically assigned a corresponding RarityCore rarity level
+- **Description**: Controls whether to check Apotheosis mod item rarity and map it to RarityCore's rarity system
+- **Effect**: When enabled, items with Apotheosis rarity will automatically be assigned corresponding RarityCore rarity levels
 
-### prioritizeApotheosisRarity
+### enableGetRarityWarning
 - **Type**: Boolean
-- **Default**: `false`
-- **Description**: Controls whether Apotheosis mod rarity takes priority over RarityCore configuration
-- **Effect**: When enabled, Apotheosis rarity will override local RarityCore configuration for the same items
+- **Default**: `true`
+- **Description**: Controls whether to enable getRarity() availability warnings
+- **Effect**: When enabled, warning logs will be output when item calls to getRarity() method are detected
 
 ## Configuration File Format
 
 ```json
 {
-  "config_version": 3,
+  "config_version": 5,
   "mod_version": "raritycore-1201.4.1",
   "checkVanillaRarity": true,
-  "skipUnconfiguredItems": false,
-  "checkApotheosisRarity": true
+  "checkApotheosisRarity": true,
+  "enableGetRarityWarning": true
 }
 ```
-### Reload Server Configuration
+
+## Reloading Server Configuration
+
 ```
 /reload
 ```
+
 This command reloads all server configurations, including rarity data.
 
-### View Configuration Version
+## Viewing Configuration Version
+
 ```
 /raritycore config version
 ```
-This command displays the current configuration version information.
 
-### Force Configuration Upgrade
+This command displays current configuration version information.
+
+## Force Configuration Upgrade
+
 ```
 /raritycore config upgrade
 ```
-This command forces an upgrade of all configuration files to the latest version.
+
+This command forces all configuration files to upgrade to the latest version.
+
+## Notes
+
+1. Server configuration only affects server-side behavior; clients do not need to synchronize these settings
+2. It is recommended to use the `/reload` command after modifying configuration to apply changes
+3. If the configuration file is corrupted, deleting it and restarting the server will automatically generate a default configuration
+

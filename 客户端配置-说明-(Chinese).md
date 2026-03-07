@@ -13,7 +13,7 @@
 
 ### 2. itemBorderStyle
 - **类型**: 整数
-- **默认值**: 1
+- **默认值**: 0
 - **说明**: 控制物品边框的样式（仅在未启用纹理边框时生效）
   - `0`: 空心边框
   - `1`: 实心填充
@@ -33,42 +33,83 @@
 - **默认值**: true
 - **说明**: 是否启用工具提示插入功能，在物品提示中显示稀有度信息
 
-### 6. skipUnconfiguredItems
+### 6. checkVanillaRarity
+- **类型**: 布尔值
+- **默认值**: true
+- **说明**: 是否检查原版稀有度并映射到 RarityCore 的稀有度系统
+
+### 7. skipUnconfiguredItems
 - **类型**: 布尔值
 - **默认值**: false
 - **说明**: 是否跳过未配置稀有度的物品渲染，启用后只会显示已配置稀有度的物品
 
-### 7. enableCacheSystem
+### 8. enableCacheSystem
 - **类型**: 布尔值
 - **默认值**: true
 - **说明**: 是否启用缓存系统。如果与其他优化模组发生冲突，请禁用此选项
 
-### 8. starDisplay（星星显示配置）
+### 9. starDisplay（星星显示配置）
 - **类型**: 对象
 - **说明**: 控制稀有度星星的显示方式
-  
+
   子配置项：
-  - `enabled`: 是否启用星星显示（布尔值，默认true）
-  - `mode`: 显示模式，可选"repeat"（重复）或"custom"（自定义）
-  - `repeat.character`: 重复模式下使用的字符（默认"⭐"）
-  - `custom.strings`: 自定义模式下的稀有度字符串映射
+  - `enabled`: 是否启用星星显示（布尔值，默认 true）
+  - `mode`: 显示模式，可选 "repeat"（重复）或 "custom"（自定义）
+  - `repeat.character`: repeat模式下使用的字符（默认 "★"）
+  - `custom.strings`: custom模式下的稀有度字符串映射（1-7 级）
+  - `custom.specialRarityTexts`: 特殊稀有度文本映射（大于 7 级，用户自定义）
 
-### 如何应用配置
+#### starDisplay 配置格式示例
 
-#### 方法1：重启游戏
+```json
+{
+  "starDisplay": {
+    "enabled": true,
+    "mode": "repeat",
+    "repeat": {
+      "character": "★"
+    },
+    "custom": {
+      "strings": {
+        "1": "★",
+        "2": "★★",
+        "3": "★★★",
+        "4": "★★★★",
+        "5": "★★★★★",
+        "6": "★★★★★★",
+        "7": "★★★★★★★",
+        "8": "XXXXXXXXXX"
+      },
+      "specialRarityTexts": {
+        "8": "神话",
+        "9": "创世",
+        "10": "无尽"
+      }
+    }
+  }
+}
+```
+
+## 如何应用配置
+
+### 方法 1：重启游戏
 修改配置文件后重启游戏。
 
-#### 方法2：使用命令
+### 方法 2：使用命令
 
-`/raritycore-client reload`
+```
+/raritycore-client reload
+```
 
-### 纹理边框配置
+## 纹理边框配置
+
 如果启用纹理边框（useTextureBorder=true），需要准备对应的纹理文件：
 - 纹理文件路径：`assets/raritycore/textures/border/`
-- 纹理文件命名：`rarity_1.png` 至 `rarity_7.png`，对应7个稀有度等级
-- 纹理尺寸：16x16像素
+- 纹理文件命名：`rarity_1.png` 至 `rarity_7.png`，对应 7 个稀有度等级
+- 纹理尺寸：16x16 像素
 
-### 缓存系统相关信息命令
+## 缓存系统相关信息命令
+
 可以通过以下命令查看缓存系统状态：
 
 ```
@@ -76,5 +117,7 @@
 /raritycore-client cache clear     # 清空缓存
 ```
 
-### 注意事项
+## 注意事项
+
 如果配置文件损坏或陈旧，可以把配置文件删了，然后重载配置就可以重新生成一份默认配置
+
