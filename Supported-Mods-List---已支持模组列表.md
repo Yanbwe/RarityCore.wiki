@@ -6,9 +6,9 @@ This document lists all mods that currently have pre-configured rarity informati
 
 ## Version / 版本  
 
-当前最新稀有度配置版本为 ` 2 `
+当前最新稀有度配置版本为 ` 3 `
 
-The current latest rarity configuration version is `2`
+The current latest rarity configuration version is `3`
 
 你可以在模组的版本号中找到稀有度配置的版本，模组版本号格式为：<MC版本>.<模组版本>.<稀有度配置版本>。
 
@@ -24,9 +24,15 @@ Currently supporting **76** mods with pre-configured rarity information.
 
 `Version 2`：add 18 mods
 
+`Version 3`：add 0 mods
+
 ## Supported Mods / 支持的模组
 
 _模组中文名为机翻。_
+````
+== Version 3 ==
+- minecraft~
+````
 ````
 == Version 2 ==
 
