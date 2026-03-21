@@ -7,54 +7,45 @@
 ### 1. RarityRegistry (核心注册类)
 包路径: `org.yanbwe.raritycore.registry.RarityRegistry`
 
-#### 公共字段
-```java
-// 物品稀有度映射表
-public static final ConcurrentHashMap<ResourceLocation, Integer> ITEM_RARITY_MAP
-
-// 变更操作缓冲区
-private static final List<ChangeOperation> CHANGE_OPERATIONS_BUFFER
-```
-
 #### 公共方法
 
 ##### 稀有度注册与管理
 ```java
-// 注册物品稀有度（默认同步到客户端）
+// 注册物品稀有度(默认同步到客户端)
 public static void register(@Nullable Item item, int rarity)
 
-// 注册物品稀有度（可指定是否同步到客户端）
+// 注册物品稀有度(可指定是否同步到客户端)
 public static void register(@Nullable Item item, int rarity, boolean syncToClients)
 
 // 删除物品稀有度注册
 public static void unregister(@Nullable Item item, boolean syncToClients)
 
-// 获取物品堆的稀有度等级（传入NBT数据，在id匹配的基础上进行nbt匹配）
-// 使用该方法获取的稀有度可能为null，也可能不在1~7的范围内，如果使用该方法，你需要自行处理这些情况。
+// 获取物品堆的稀有度等级(传入NBT数据,在id匹配的基础上进行nbt匹配)
+// 使用该方法获取的稀有度可能为null,也可能不在1~7的范围内,如果使用该方法,你需要自行处理这些情况.
 public static @NotNull Integer getRarity(@Nullable ItemStack itemStack)
 
-// 获取物品的稀有度等级（不传入NBT数据，只获取id匹配）
-// 使用该方法获取的稀有度可能为null，也可能不在1~7的范围内，如果使用该方法，你需要自行处理这些情况。
+// 获取物品的稀有度等级(不传入NBT数据,只获取id匹配)
+// 使用该方法获取的稀有度可能为null,也可能不在1~7的范围内,如果使用该方法,你需要自行处理这些情况.
 public static @NotNull Integer getRarity(@Nullable Item item)
 
-// 获取标准化的物品稀有度（不传入NBT数据，只获取id匹配）
-// 标准化是指：null的视为1，小于1的视为1，大于7的视为7。推荐使用这个方法来获取稀有度，以便简化代码。
+// 获取标准化的物品稀有度(不传入NBT数据,只获取id匹配)
+// 标准化是指:null的视为1,小于1的视为1,大于7的视为7.推荐使用这个方法来获取稀有度,以便简化代码.
 public static @NotNull Integer getNormalizedRarity(@Nullable Item item)
 
-// 获取标准化的物品稀有度（传入NBT数据，在id匹配的基础上进行nbt匹配）
-// 标准化是指：null的视为1，小于1的视为1，大于7的视为7。推荐使用这个方法来获取稀有度，以便简化代码。
+// 获取标准化的物品稀有度(传入NBT数据,在id匹配的基础上进行nbt匹配)
+// 标准化是指:null的视为1,小于1的视为1,大于7的视为7.推荐使用这个方法来获取稀有度,以便简化代码.
 public static @NotNull Integer getNormalizedRarity(@Nullable ItemStack itemStack)
 
-// 获取物品的完整稀有度工具提示字符串（支持本地化）
+// 获取物品的完整稀有度工具提示字符串(支持本地化)
 public static @NotNull String getLocalizedRarityTooltip(@Nullable Item item)
 ```
 
 ##### 网络同步
 ```java
-// 将所有稀有度数据同步到客户端（全量同步）
+// 将所有稀有度数据同步到客户端(全量同步)
 public static void syncRarityToClients()
 
-// 使用重试机制将所有稀有度数据同步到客户端（全量同步）
+// 使用重试机制将所有稀有度数据同步到客户端(全量同步)
 public static void syncRarityToClientsWithRetry()
 
 // 将增量变更同步到客户端
@@ -99,7 +90,7 @@ public static int getRarityArgbColor(int rarity)
 // 验证稀有度值是否有效 (1-7)
 public static boolean isValidRarity(int rarity)
 
-// 标准化稀有度值 (小于1视为1，大于7视为7)
+// 标准化稀有度值 (小于1视为1,大于7视为7)
 public static int normalizeRarity(int rarity)
 
 // 验证物品是否有效
@@ -115,36 +106,21 @@ public static boolean isValidBorderStyle(int borderStyle)
 public static int validateBorderStyle(int borderStyle)
 ```
 
-### 4. ConfigManager (配置管理类)
-**包路径**: `org.yanbwe.raritycore.config.ConfigManager`
+### 4. ClientConfigManager (客户端配置管理类)
+**包路径**: `org.yanbwe.raritycore.config.ClientConfigManager`
 
 #### 公共方法
 
 ##### 配置初始化与加载
 ```java
-// 初始化所有配置
-public static void initializeConfigs()
+// 初始化客户端配置
+public static void initialize()
 
 // 加载客户端配置
 public static void loadClientConfig()
 
 // 保存客户端配置到文件
 public static void saveClientConfig()
-```
-
-##### 路径获取
-```java
-// 获取客户端配置路径
-public static Path getClientConfigPath()
-
-// 获取配置目录路径
-public static Path getConfigDirPath()
-
-// 获取最终稀有度配置路径
-public static Path getFinalRarityConfigPath()
-
-// 获取FinalRarityConfig文件夹路径
-public static Path getFinalRarityConfigFolderPath()
 ```
 
 ##### 客户端渲染配置
@@ -178,6 +154,43 @@ public static boolean isEnableCacheSystem()
 public static void setEnableCacheSystem(boolean enable)
 ```
 
+### 5. ServerConfigManager (服务端配置管理类)
+**包路径**: `org.yanbwe.raritycore.config.ServerConfigManager`
+
+#### 公共方法
+
+##### 配置初始化与加载
+```java
+// 初始化服务端配置
+public static void initializeServerConfigs()
+
+// 加载服务端配置
+public static void loadServerConfig()
+
+// 保存服务端配置到文件
+public static void saveServerConfig()
+```
+
+##### 服务端配置
+```java
+// 检查原版稀有度
+public static boolean isCheckVanillaRarity()
+public static void setCheckVanillaRarity(boolean check)
+
+// 检查神化模组稀有度
+public static boolean isCheckApotheosisRarity()
+public static void setCheckApotheosisRarity(boolean check)
+
+// 启用getRarity()警告
+public static boolean isEnableGetRarityWarning()
+public static void setEnableGetRarityWarning(boolean enable)
+```
+
+### 6. StarDisplayConfigManager (星星显示配置管理类)
+**包路径**: `org.yanbwe.raritycore.config.StarDisplayConfigManager`
+
+#### 公共方法
+
 ##### 星星显示配置
 ```java
 // 星星显示总开关
@@ -199,15 +212,15 @@ public static void setCustomStarStrings(Map<Integer, String> strings)
 // 获取指定稀有度的自定义字符串
 public static String getCustomStarString(int rarity)
 public static void setCustomStarString(int rarity, String string)
+
+// 获取特殊稀有度文本映射(大于 7 级)
+public static Map<Integer, String> getCustomSpecialRarityTexts()
+
+// 获取指定稀有度的自定义特殊文本
+public static String getCustomSpecialRarityText(int rarity)
 ```
 
-##### 验证方法
-```java
-// 验证稀有度值是否有效
-public static boolean isValidRarity(int rarity)
-```
-
-### 5. EditModeManager (编辑模式管理类)
+### 7. EditModeManager (编辑模式管理类)
 **包路径**: `org.yanbwe.raritycore.edit.EditModeManager`
 
 #### 公共方法
@@ -230,7 +243,7 @@ public static void setDeleteMode(boolean enabled)
 public static boolean isDeleteModeEnabled()
 
 // 物品稀有度修改 (仅客户端)
-// 注意：此方法只能在客户端环境调用
+// 注意:此方法只能在客户端环境调用
 @OnlyIn(Dist.CLIENT)
 public static boolean modifyItemRarity(ItemStack itemStack)
 
@@ -238,168 +251,15 @@ public static boolean modifyItemRarity(ItemStack itemStack)
 public static void reset()
 ```
 
-### 6. 命令系统
-
-RarityCore提供丰富的命令系统用于管理和调试稀有度配置。
-
-#### 6.1 稀有度管理命令
-**包路径**: `org.yanbwe.raritycore.command.RarityManagementCommands`
-
-```bash
-# 设置手中物品稀有度
-/raritycore sethand <rarity>
-
-# 删除手中物品稀有度
-/raritycore removehand
-
-# 设置指定物品稀有度
-/raritycore setrarity <item_id> <rarity>
-
-# 删除指定物品稀有度
-/raritycore removerarity <item_id>
-```
-
-#### 6.2 配置管理命令
-**包路径**: `org.yanbwe.raritycore.command.ConfigManagementCommands`
-
-```bash
-# 重新加载稀有度数据
-/raritycore reload
-
-# 显示配置版本信息
-/raritycore config version
-
-# 强制升级配置文件
-/raritycore config upgrade
-
-# 重新加载客户端配置
-/raritycore-client reload
-```
-
-#### 6.3 导出管理命令
-**包路径**: `org.yanbwe.raritycore.command.ExportManagementCommands`
-
-```bash
-# 导出所有稀有度数据
-/raritycore export all
-
-# 导出所有模组的稀有度数据
-/raritycore export all-mod
-
-# 导出指定模组的稀有度数据
-/raritycore export mod <modid>
-
-# 显示稀有度配置详情
-/raritycore details
-
-# 显示NBT匹配配置详情
-/raritycore details nbt
-```
-
-#### 6.4 实用工具命令
-**包路径**: `org.yanbwe.raritycore.command.UtilityCommands`
-
-```bash
-# 编辑模式控制
-/raritycore edit enable
-/raritycore edit disable
-/raritycore edit toggle
-/raritycore edit status
-
-# 性能统计
-/raritycore perf stats
-/raritycore perf optimize
-
-# 纹理边框切换
-/raritycore-client texture toggle
-```
-
-### 7. SyncBatchManager (同步批处理管理器)
-**包路径**: `org.yanbwe.raritycore.network.SyncBatchManager`
-
-#### 公共枚举
-```java
-// 同步优先级枚举
-public enum SyncPriority {
-    IMMEDIATE,    // 立即发送
-    HIGH,         // 高优先级
-    NORMAL,       // 正常优先级
-    LOW           // 低优先级
-}
-```
-
-#### 公共方法
-```java
-// 添加变更操作到批处理队列（默认正常优先级）
-public static boolean addOperation(ChangeOperation operation)
-
-// 添加变更操作到批处理队列（指定优先级）
-public static boolean addOperation(ChangeOperation operation, SyncPriority priority)
-
-// 获取并清空待处理的操作列表（按优先级排序）
-public static List<ChangeOperation> getAndClearPendingOperations()
-
-// 获取并清空待处理的操作列表
-public static List<ChangeOperation> getAndClearPendingOperations(boolean sortByPriority)
-
-// 获取当前待处理操作数量
-public static int getPendingOperationCount()
-
-// 清空所有待处理操作
-public static void clearAllOperations()
-
-// 合并重复操作以减少网络传输
-public static List<ChangeOperation> optimizeOperations(List<ChangeOperation> operations)
-
-// 获取批处理统计信息
-public static BatchStats getBatchStats()
-```
-
-### 8. NetworkRetryManager (网络重试管理器)
-**包路径**: `org.yanbwe.raritycore.network.NetworkRetryManager`
-
-#### 公共方法
-```java
-// 带重试机制的增量同步包发送
-public static void sendIncrementalSyncWithRetry(IncrementalSyncPacket packet)
-
-// 带重试机制的全量同步包发送
-public static void sendFullSyncWithRetry(RaritySyncPacket packet)
-
-// 发送包到特定玩家（带重试）
-public static <T> void sendToPlayerWithRetry(Object channel, T packet, ServerPlayer player)
-```
-
-### 9. DelayedSyncManager (延迟同步管理器)
-**包路径**: `org.yanbwe.raritycore.network.DelayedSyncManager`
-
-#### 公共方法
-```java
-// 调度延迟同步
-public static void scheduleDelayedSync()
-
-// 立即执行延迟同步（强制执行）
-public static void forceImmediateSync()
-
-// 关闭同步管理器
-public static void shutdown()
-
-// 检查是否有待处理的同步操作
-public static boolean hasPendingOperations()
-
-// 获取当前同步状态信息
-public static SyncStatus getStatus()
-```
-
-### 7. NbtRarityMatcher (NBT匹配核心类)
+### 8. NbtRarityMatcher (NBT匹配核心类)
 **包路径**: `org.yanbwe.raritycore.nbtmatching.NbtRarityMatcher`
 
 #### 公共方法
 ```java
-// 获取物品的NBT匹配稀有度（带缓存）
+// 获取物品的NBT匹配稀有度(带缓存)
 public static Integer getNbtMatchedRarity(ItemStack itemStack)
 
-// 直接计算稀有度（不使用缓存，供缓存内部调用）
+// 直接计算稀有度(不使用缓存,供缓存内部调用)
 public static Integer calculateWithoutCache(ItemStack itemStack)
 
 // 注册匹配规则
@@ -420,35 +280,14 @@ public static boolean validateRule(NbtMatchRule rule)
 // 获取规则总数
 public static int getRuleCount()
 
-// 获取规则缓存（仅供同步使用）
+// 获取规则缓存(仅供同步使用)
 public static Map<ResourceLocation, List<NbtMatchRule>> getRulesCacheForSync()
 
-// 清空所有规则（仅供同步使用）
+// 清空所有规则(仅供同步使用)
 public static void clearAllRules()
 ```
 
-### 11. NbtCondition (NBT条件接口)
-**包路径**: `org.yanbwe.raritycore.nbtmatching.NbtCondition`
-
-#### 公共方法
-```java
-// 检查NBT标签是否匹配条件
-public boolean matches(CompoundTag nbt)
-```
-
-### 12. SimpleNbtCache (NBT缓存类)
-**包路径**: `org.yanbwe.raritycore.nbtmatching.SimpleNbtCache`
-
-#### 公共方法
-```java
-// 获取缓存的物品稀有度
-public static Integer getCachedRarity(ItemStack itemStack)
-
-// 清空缓存
-public static void clearCache()
-```
-
-### 13. NbtMatchRule (NBT匹配规则类)
+### 9. NbtMatchRule (NBT匹配规则类)
 **包路径**: `org.yanbwe.raritycore.nbtmatching.NbtMatchRule`
 
 #### 公共方法
@@ -472,25 +311,7 @@ public boolean matches(ItemStack itemStack)
 public List<NbtCondition> getConditions()
 ```
 
-### 14. ConfigFileUtils (配置文件工具类)
-**包路径**: `org.yanbwe.raritycore.util.ConfigFileUtils`
-
-#### 公共方法
-```java
-// 确保目录存在
-public static boolean ensureDirectoryExists(Path directoryPath, String operationName)
-
-// 读取JSON配置文件
-public static JsonObject readJsonConfig(Path configFile, String operationName)
-
-// 写入JSON配置文件
-public static boolean writeJsonConfig(Path configFile, JsonObject jsonObject, String operationName)
-
-// 安全地读取并更新JSON配置文件
-public static boolean updateJsonConfig(Path configFile, JsonUpdater updater, String operationName)
-```
-
-### 8. DualCacheManager (双缓存管理系统)
+### 10. DualCacheManager (双缓存管理系统)
 **包路径**: `org.yanbwe.raritycore.cache.DualCacheManager`
 
 #### 公共方法
@@ -525,7 +346,7 @@ public static class CacheStatistics {
 }
 ```
 
-### 9. RenderCacheManager (渲染缓存管理器)
+### 11. RenderCacheManager (渲染缓存管理器)
 **包路径**: `org.yanbwe.raritycore.client.RenderCacheManager`
 
 #### 公共方法
@@ -555,6 +376,82 @@ public static class CacheStats {
 }
 ```
 
+### 12. 命令系统
+
+RarityCore提供丰富的命令系统用于管理和调试稀有度配置.
+
+#### 12.1 稀有度管理命令
+**包路径**: `org.yanbwe.raritycore.command.RarityManagementCommands`
+
+```bash
+# 设置手中物品稀有度
+/raritycore sethand <rarity>
+
+# 删除手中物品稀有度
+/raritycore removehand
+
+# 设置指定物品稀有度
+/raritycore setrarity <item_id> <rarity>
+
+# 删除指定物品稀有度
+/raritycore removerarity <item_id>
+```
+
+#### 12.2 配置管理命令
+**包路径**: `org.yanbwe.raritycore.command.ConfigManagementCommands`
+
+```bash
+# 重新加载稀有度数据
+/raritycore reload
+
+# 显示配置版本信息
+/raritycore config version
+
+# 强制升级配置文件
+/raritycore config upgrade
+
+# 重新加载客户端配置
+/raritycore-client reload
+```
+
+#### 12.3 导出管理命令
+**包路径**: `org.yanbwe.raritycore.command.ExportManagementCommands`
+
+```bash
+# 导出所有稀有度数据
+/raritycore export all
+
+# 导出所有模组的稀有度数据
+/raritycore export all-mod
+
+# 导出指定模组的稀有度数据
+/raritycore export mod <modid>
+
+# 显示稀有度配置详情
+/raritycore details
+
+# 显示NBT匹配配置详情
+/raritycore details nbt
+```
+
+#### 12.4 实用工具命令
+**包路径**: `org.yanbwe.raritycore.command.UtilityCommands`
+
+```bash
+# 编辑模式控制
+/raritycore edit enable
+/raritycore edit disable
+/raritycore edit toggle
+/raritycore edit status
+
+# 性能统计
+/raritycore perf stats
+/raritycore perf optimize
+
+# 纹理边框切换
+/raritycore-client texture toggle
+```
+
 ## 使用示例
 
 ### 1. 基本稀有度查询
@@ -563,16 +460,16 @@ import org.yanbwe.raritycore.registry.RarityRegistry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-// 获取物品稀有度（支持NBT匹配）
+// 获取物品稀有度(支持NBT匹配)
 ItemStack diamondStack = new ItemStack(Items.DIAMOND);
 
 Integer rarity = RarityRegistry.getRarity(diamondStack);
-// 稀有度获取遵循优先级：NBT匹配 > 神化模组 > 本模组配置 > 原版映射
+// 稀有度获取遵循优先级:NBT匹配 > 神化模组 > 本模组配置 > 原版映射
 System.out.println("Diamond rarity: " + rarity);
 
-// 获取标准化稀有度（推荐使用）
+// 获取标准化稀有度(推荐使用)
 Integer normalizedRarity = RarityRegistry.getNormalizedRarity(diamondStack);
-// 标准化稀有度始终在1-7范围内，无需额外处理
+// 标准化稀有度始终在1-7范围内,无需额外处理
 System.out.println("Normalized rarity: " + normalizedRarity);
 ```
 
@@ -589,7 +486,7 @@ RarityRegistry.unregister(Items.DIAMOND, true); // 删除并同步到客户端
 
 // 获取本地化工具提示
 String tooltip = RarityRegistry.getLocalizedRarityTooltip(Items.DIAMOND);
-System.out.println(tooltip); // 输出类似："史诗 ⭐⭐⭐⭐"
+System.out.println(tooltip); // 输出类似:"史诗 ⭐⭐⭐⭐"
 ```
 
 ### 3. NBT匹配系统使用
@@ -645,7 +542,7 @@ System.out.println("总体命中率: " + dualStats.getOverallHitRate() + "%");
 ItemStack itemStack = player.getMainHandItem();
 Integer cachedRarity = RenderCacheManager.getCachedRarity(itemStack);
 if (cachedRarity == null) {
-    // 缓存未命中，从注册表获取并缓存
+    // 缓存未命中,从注册表获取并缓存
     cachedRarity = RarityRegistry.getRarity(itemStack);
     RenderCacheManager.cacheItemStackRarity(itemStack, cachedRarity);
 }
@@ -666,20 +563,23 @@ System.out.println("ARGB颜色值: " + String.format("0x%08X", argbColor));
 
 ### 6. 配置管理
 ```java
-import org.yanbwe.raritycore.config.ConfigManager;
+import org.yanbwe.raritycore.config.ClientConfigManager;
+import org.yanbwe.raritycore.config.StarDisplayConfigManager;
 
 // 检查和修改渲染配置
-if (ConfigManager.isEnableItemBorderRendering()) {
+if (ClientConfigManager.isEnableItemBorderRendering()) {
     System.out.println("边框渲染已启用");
 }
 
-ConfigManager.setEnableItemNameColor(false);
-ConfigManager.setItemBorderStyle(1); // 实心边框
-ConfigManager.setEnableStarDisplay(true); // 启用星星显示
-ConfigManager.setStarMode("custom"); // 使用自定义模式
+ClientConfigManager.setEnableItemNameColor(false);
+ClientConfigManager.setItemBorderStyle(1); // 实心边框
+
+// 星星显示配置
+StarDisplayConfigManager.setEnableStarDisplay(true); // 启用星星显示
+StarDisplayConfigManager.setStarMode("custom"); // 使用自定义模式
 
 // 保存配置到文件
-ConfigManager.saveClientConfig();
+ClientConfigManager.saveClientConfig();
 ```
 
 ### 7. 编辑模式操作
@@ -709,7 +609,7 @@ System.out.println("删除模式: " + EditModeManager.isDeleteModeEnabled());
 
 ### 8. 命令系统使用
 ```java
-// 在游戏中使用以下命令：
+// 在游戏中使用以下命令:
 
 // 稀有度管理
 // /raritycore sethand 5          # 设置手中物品为传说级别
@@ -735,17 +635,17 @@ System.out.println("删除模式: " + EditModeManager.isDeleteModeEnabled());
 ## 注意事项
 
 ### 核心特性
-1. **稀有度优先级**：NBT匹配 > 神化模组稀有度 > 本模组配置 > 原版稀有度映射
-2. **标准化处理**：所有`getNormalizedRarity`方法自动处理边界值（<1视为1，>7视为7）
-3. **网络同步**：稀有度变更会自动同步到所有客户端
-4. **本地化支持**：工具提示和界面元素支持多语言本地化
+1. **稀有度优先级**:NBT匹配 > 神化模组稀有度 > 本模组配置 > 原版稀有度映射
+2. **标准化处理**:所有`getNormalizedRarity`方法自动处理边界值(<1视为1,>7视为7)
+3. **网络同步**:稀有度变更会自动同步到所有客户端
+4. **本地化支持**:工具提示和界面元素支持多语言本地化
 
 ### API使用要点
 1. `EditModeManager.modifyItemRarity()` 只能在客户端环境调用
 2. 配置更改后需要调用 `saveClientConfig()` 才会持久化到文件
 3. `getLocalizedRarityTooltip()` 返回完整的本地化工具提示字符串
-4. ItemStack版本的API支持完整的稀有度信息源，包括NBT匹配
-5. Item版本的API仅支持基础稀有度查询，不包含NBT匹配
+4. ItemStack版本的API支持完整的稀有度信息源,包括NBT匹配
+5. Item版本的API仅支持基础稀有度查询,不包含NBT匹配
 
 ### 配置管理
 1. 配置文件支持自动版本控制和升级
@@ -754,20 +654,20 @@ System.out.println("删除模式: " + EditModeManager.isDeleteModeEnabled());
 4. 客户端和服务端配置独立管理
 
 ### 缓存系统
-1. 双缓存系统默认启用：ID缓存（永久）+ NBT缓存（LRU）
+1. 双缓存系统默认启用:ID缓存(永久)+ NBT缓存(LRU)
 2. 可通过配置文件禁用缓存系统
 3. 配置变更时自动刷新缓存
 4. 提供详细的缓存统计信息
 
 ### NBT匹配系统
 1. NBT匹配具有最高优先级
-2. 支持多种匹配条件：等于、存在、范围、包含等
-3. 支持精确匹配和模糊匹配模式
+2. 支持多种匹配条件:等于、存在、范围、包含等
+3. 支持模糊匹配模式
 4. 规则支持优先级排序
 5. 提供规则验证和统计功能
 
 ### 命令系统
-1. 大部分命令需要OP权限（权限等级2）
+1. 大部分命令需要OP权限(权限等级2)
 2. 客户端命令无需特殊权限
 3. 支持批量操作和数据导出
 4. 提供性能监控和调试功能
@@ -780,7 +680,7 @@ System.out.println("删除模式: " + EditModeManager.isDeleteModeEnabled());
 
 ## 依赖关系
 
-要使用这些API，需要在 `mods.toml` 中添加依赖：
+要使用这些API,需要在 `mods.toml` 中添加依赖:
 ```toml
 [[dependencies.your_mod]]
     modId="raritycore"

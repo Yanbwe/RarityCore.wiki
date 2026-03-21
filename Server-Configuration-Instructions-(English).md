@@ -31,8 +31,6 @@ config/raritycore/server.json
 
 ```json
 {
-  "config_version": 5,
-  "mod_version": "raritycore-1201.4.1",
   "checkVanillaRarity": true,
   "checkApotheosisRarity": true,
   "enableGetRarityWarning": true
@@ -68,4 +66,3 @@ This command forces all configuration files to upgrade to the latest version.
 1. Server configuration only affects server-side behavior; clients do not need to synchronize these settings
 2. It is recommended to use the `/reload` command after modifying configuration to apply changes
 3. If the configuration file is corrupted, deleting it and restarting the server will automatically generate a default configuration
-

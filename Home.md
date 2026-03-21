@@ -2,6 +2,10 @@
 
 Welcome to the RarityCore wiki!
 
+**Yanbwe 推荐你无时无刻将RarityCore保持最新的版本，以确保最佳的功能和稳定性。**
+
+**Yanbwe recommends that you keep RarityCore up-to-date at all times to ensure optimal functionality and stability.**
+
 **请根据下面的指引来进入你需要的页面**
 
 **Please follow the instructions below to access the page you need**

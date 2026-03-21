@@ -7,15 +7,6 @@
 ### 1. RarityRegistry (Core Registration Class)
 Package path: `org.yanbwe.raritycore.registry.RarityRegistry`
 
-#### Public Fields
-```java
-// Item rarity mapping table
-public static final ConcurrentHashMap<ResourceLocation, Integer> ITEM_RARITY_MAP
-
-// Change operation buffer
-private static final List<ChangeOperation> CHANGE_OPERATIONS_BUFFER
-```
-
 #### Public Methods
 
 ##### Rarity Registration and Management
@@ -115,36 +106,21 @@ public static boolean isValidBorderStyle(int borderStyle)
 public static int validateBorderStyle(int borderStyle)
 ```
 
-### 4. ConfigManager (Configuration Management Class)
-**Package path**: `org.yanbwe.raritycore.config.ConfigManager`
+### 4. ClientConfigManager (Client Configuration Management Class)
+**Package path**: `org.yanbwe.raritycore.config.ClientConfigManager`
 
 #### Public Methods
 
 ##### Configuration Initialization and Loading
 ```java
-// Initialize all configurations
-public static void initializeConfigs()
+// Initialize client configuration
+public static void initialize()
 
 // Load client configuration
 public static void loadClientConfig()
 
 // Save client configuration to file
 public static void saveClientConfig()
-```
-
-##### Path Retrieval
-```java
-// Get client configuration path
-public static Path getClientConfigPath()
-
-// Get configuration directory path
-public static Path getConfigDirPath()
-
-// Get final rarity configuration path
-public static Path getFinalRarityConfigPath()
-
-// Get FinalRarityConfig folder path
-public static Path getFinalRarityConfigFolderPath()
 ```
 
 ##### Client Rendering Configuration
@@ -178,6 +154,43 @@ public static boolean isEnableCacheSystem()
 public static void setEnableCacheSystem(boolean enable)
 ```
 
+### 5. ServerConfigManager (Server Configuration Management Class)
+**Package path**: `org.yanbwe.raritycore.config.ServerConfigManager`
+
+#### Public Methods
+
+##### Configuration Initialization and Loading
+```java
+// Initialize server configuration
+public static void initializeServerConfigs()
+
+// Load server configuration
+public static void loadServerConfig()
+
+// Save server configuration to file
+public static void saveServerConfig()
+```
+
+##### Server Configuration
+```java
+// Check vanilla rarity
+public static boolean isCheckVanillaRarity()
+public static void setCheckVanillaRarity(boolean check)
+
+// Check Apotheosis mod rarity
+public static boolean isCheckApotheosisRarity()
+public static void setCheckApotheosisRarity(boolean check)
+
+// Enable getRarity() warning
+public static boolean isEnableGetRarityWarning()
+public static void setEnableGetRarityWarning(boolean enable)
+```
+
+### 6. StarDisplayConfigManager (Star Display Configuration Management Class)
+**Package path**: `org.yanbwe.raritycore.config.StarDisplayConfigManager`
+
+#### Public Methods
+
 ##### Star Display Configuration
 ```java
 // Star display master switch
@@ -199,15 +212,15 @@ public static void setCustomStarStrings(Map<Integer, String> strings)
 // Get custom string for specified rarity
 public static String getCustomStarString(int rarity)
 public static void setCustomStarString(int rarity, String string)
+
+// Get special rarity text mapping (above level 7)
+public static Map<Integer, String> getCustomSpecialRarityTexts()
+
+// Get custom special text for specified rarity
+public static String getCustomSpecialRarityText(int rarity)
 ```
 
-##### Validation Methods
-```java
-// Validate if rarity value is valid
-public static boolean isValidRarity(int rarity)
-```
-
-### 5. EditModeManager (Edit Mode Management Class)
+### 7. EditModeManager (Edit Mode Management Class)
 **Package path**: `org.yanbwe.raritycore.edit.EditModeManager`
 
 #### Public Methods
@@ -238,160 +251,7 @@ public static boolean modifyItemRarity(ItemStack itemStack)
 public static void reset()
 ```
 
-### 6. Command System
-
-RarityCore provides a rich command system for managing and debugging rarity configurations.
-
-#### 6.1 Rarity Management Commands
-**Package path**: `org.yanbwe.raritycore.command.RarityManagementCommands`
-
-```bash
-# Set hand item rarity
-/raritycore sethand <rarity>
-
-# Remove hand item rarity
-/raritycore removehand
-
-# Set specified item rarity
-/raritycore setrarity <item_id> <rarity>
-
-# Remove specified item rarity
-/raritycore removerarity <item_id>
-```
-
-#### 6.2 Configuration Management Commands
-**Package path**: `org.yanbwe.raritycore.command.ConfigManagementCommands`
-
-```bash
-# Reload rarity data
-/raritycore reload
-
-# Show configuration version information
-/raritycore config version
-
-# Force upgrade configuration files
-/raritycore config upgrade
-
-# Reload client configuration
-/raritycore-client reload
-```
-
-#### 6.3 Export Management Commands
-**Package path**: `org.yanbwe.raritycore.command.ExportManagementCommands`
-
-```bash
-# Export all rarity data
-/raritycore export all
-
-# Export all mod rarity data
-/raritycore export all-mod
-
-# Export specified mod rarity data
-/raritycore export mod <modid>
-
-# Show rarity configuration details
-/raritycore details
-
-# Show NBT matching configuration details
-/raritycore details nbt
-```
-
-#### 6.4 Utility Commands
-**Package path**: `org.yanbwe.raritycore.command.UtilityCommands`
-
-```bash
-# Edit mode control
-/raritycore edit enable
-/raritycore edit disable
-/raritycore edit toggle
-/raritycore edit status
-
-# Performance statistics
-/raritycore perf stats
-/raritycore perf optimize
-
-# Texture border toggle
-/raritycore-client texture toggle
-```
-
-### 7. SyncBatchManager (Synchronization Batch Manager)
-**Package path**: `org.yanbwe.raritycore.network.SyncBatchManager`
-
-#### Public Enums
-```java
-// Synchronization priority enum
-public enum SyncPriority {
-    IMMEDIATE,    // Send immediately
-    HIGH,         // High priority
-    NORMAL,       // Normal priority
-    LOW           // Low priority
-}
-```
-
-#### Public Methods
-```java
-// Add change operation to batch queue (normal priority by default)
-public static boolean addOperation(ChangeOperation operation)
-
-// Add change operation to batch queue (specify priority)
-public static boolean addOperation(ChangeOperation operation, SyncPriority priority)
-
-// Get and clear pending operations list (sorted by priority)
-public static List<ChangeOperation> getAndClearPendingOperations()
-
-// Get and clear pending operations list
-public static List<ChangeOperation> getAndClearPendingOperations(boolean sortByPriority)
-
-// Get current pending operation count
-public static int getPendingOperationCount()
-
-// Clear all pending operations
-public static void clearAllOperations()
-
-// Merge duplicate operations to reduce network transmission
-public static List<ChangeOperation> optimizeOperations(List<ChangeOperation> operations)
-
-// Get batch statistics information
-public static BatchStats getBatchStats()
-```
-
-### 8. NetworkRetryManager (Network Retry Manager)
-**Package path**: `org.yanbwe.raritycore.network.NetworkRetryManager`
-
-#### Public Methods
-```java
-// Incremental sync packet sending with retry mechanism
-public static void sendIncrementalSyncWithRetry(IncrementalSyncPacket packet)
-
-// Full sync packet sending with retry mechanism
-public static void sendFullSyncWithRetry(RaritySyncPacket packet)
-
-// Send packet to specific player (with retry)
-public static <T> void sendToPlayerWithRetry(Object channel, T packet, ServerPlayer player)
-```
-
-### 9. DelayedSyncManager (Delayed Synchronization Manager)
-**Package path**: `org.yanbwe.raritycore.network.DelayedSyncManager`
-
-#### Public Methods
-```java
-// Schedule delayed synchronization
-public static void scheduleDelayedSync()
-
-// Execute delayed synchronization immediately (force execution)
-public static void forceImmediateSync()
-
-// Shutdown synchronization manager
-public static void shutdown()
-
-// Check if there are pending synchronization operations
-public static boolean hasPendingOperations()
-
-// Get current synchronization status information
-public static SyncStatus getStatus()
-```
-
-### 10. NbtRarityMatcher (NBT Matching Core Class)
+### 8. NbtRarityMatcher (NBT Matching Core Class)
 **Package path**: `org.yanbwe.raritycore.nbtmatching.NbtRarityMatcher`
 
 #### Public Methods
@@ -427,28 +287,7 @@ public static Map<ResourceLocation, List<NbtMatchRule>> getRulesCacheForSync()
 public static void clearAllRules()
 ```
 
-### 11. NbtCondition (NBT Condition Interface)
-**Package path**: `org.yanbwe.raritycore.nbtmatching.NbtCondition`
-
-#### Public Methods
-```java
-// Check if NBT tag matches condition
-public boolean matches(CompoundTag nbt)
-```
-
-### 12. SimpleNbtCache (NBT Cache Class)
-**Package path**: `org.yanbwe.raritycore.nbtmatching.SimpleNbtCache`
-
-#### Public Methods
-```java
-// Get cached item rarity
-public static Integer getCachedRarity(ItemStack itemStack)
-
-// Clear cache
-public static void clearCache()
-```
-
-### 13. NbtMatchRule (NBT Matching Rule Class)
+### 9. NbtMatchRule (NBT Matching Rule Class)
 **Package path**: `org.yanbwe.raritycore.nbtmatching.NbtMatchRule`
 
 #### Public Methods
@@ -472,25 +311,7 @@ public boolean matches(ItemStack itemStack)
 public List<NbtCondition> getConditions()
 ```
 
-### 14. ConfigFileUtils (Configuration File Utility Class)
-**Package path**: `org.yanbwe.raritycore.util.ConfigFileUtils`
-
-#### Public Methods
-```java
-// Ensure directory exists
-public static boolean ensureDirectoryExists(Path directoryPath, String operationName)
-
-// Read JSON configuration file
-public static JsonObject readJsonConfig(Path configFile, String operationName)
-
-// Write JSON configuration file
-public static boolean writeJsonConfig(Path configFile, JsonObject jsonObject, String operationName)
-
-// Safely read and update JSON configuration file
-public static boolean updateJsonConfig(Path configFile, JsonUpdater updater, String operationName)
-```
-
-### 15. DualCacheManager (Dual Cache Management System)
+### 10. DualCacheManager (Dual Cache Management System)
 **Package path**: `org.yanbwe.raritycore.cache.DualCacheManager`
 
 #### Public Methods
@@ -525,7 +346,7 @@ public static class CacheStatistics {
 }
 ```
 
-### 16. RenderCacheManager (Rendering Cache Manager)
+### 11. RenderCacheManager (Rendering Cache Manager)
 **Package path**: `org.yanbwe.raritycore.client.RenderCacheManager`
 
 #### Public Methods
@@ -553,6 +374,82 @@ public static class CacheStats {
     public long getItemStackCacheSize()
     public double getHitRate()
 }
+```
+
+### 12. Command System
+
+RarityCore provides a rich command system for managing and debugging rarity configurations.
+
+#### 12.1 Rarity Management Commands
+**Package path**: `org.yanbwe.raritycore.command.RarityManagementCommands`
+
+```bash
+# Set hand item rarity
+/raritycore sethand <rarity>
+
+# Remove hand item rarity
+/raritycore removehand
+
+# Set specified item rarity
+/raritycore setrarity <item_id> <rarity>
+
+# Remove specified item rarity
+/raritycore removerarity <item_id>
+```
+
+#### 12.2 Configuration Management Commands
+**Package path**: `org.yanbwe.raritycore.command.ConfigManagementCommands`
+
+```bash
+# Reload rarity data
+/raritycore reload
+
+# Show configuration version information
+/raritycore config version
+
+# Force upgrade configuration files
+/raritycore config upgrade
+
+# Reload client configuration
+/raritycore-client reload
+```
+
+#### 12.3 Export Management Commands
+**Package path**: `org.yanbwe.raritycore.command.ExportManagementCommands`
+
+```bash
+# Export all rarity data
+/raritycore export all
+
+# Export all mod rarity data
+/raritycore export all-mod
+
+# Export specified mod rarity data
+/raritycore export mod <modid>
+
+# Show rarity configuration details
+/raritycore details
+
+# Show NBT matching configuration details
+/raritycore details nbt
+```
+
+#### 12.4 Utility Commands
+**Package path**: `org.yanbwe.raritycore.command.UtilityCommands`
+
+```bash
+# Edit mode control
+/raritycore edit enable
+/raritycore edit disable
+/raritycore edit toggle
+/raritycore edit status
+
+# Performance statistics
+/raritycore perf stats
+/raritycore perf optimize
+
+# Texture border toggle
+/raritycore-client texture toggle
 ```
 
 ## Usage Examples
@@ -666,20 +563,23 @@ System.out.println("ARGB color value: " + String.format("0x%08X", argbColor));
 
 ### 6. Configuration Management
 ```java
-import org.yanbwe.raritycore.config.ConfigManager;
+import org.yanbwe.raritycore.config.ClientConfigManager;
+import org.yanbwe.raritycore.config.StarDisplayConfigManager;
 
 // Check and modify rendering configuration
-if (ConfigManager.isEnableItemBorderRendering()) {
+if (ClientConfigManager.isEnableItemBorderRendering()) {
     System.out.println("Border rendering enabled");
 }
 
-ConfigManager.setEnableItemNameColor(false);
-ConfigManager.setItemBorderStyle(1); // Solid border
-ConfigManager.setEnableStarDisplay(true); // Enable star display
-ConfigManager.setStarMode("custom"); // Use custom mode
+ClientConfigManager.setEnableItemNameColor(false);
+ClientConfigManager.setItemBorderStyle(1); // Solid border
+
+// Star display configuration
+StarDisplayConfigManager.setEnableStarDisplay(true); // Enable star display
+StarDisplayConfigManager.setStarMode("custom"); // Use custom mode
 
 // Save configuration to file
-ConfigManager.saveClientConfig();
+ClientConfigManager.saveClientConfig();
 ```
 
 ### 7. Edit Mode Operations
@@ -762,7 +662,7 @@ System.out.println("Delete mode: " + EditModeManager.isDeleteModeEnabled());
 ### NBT Matching System
 1. NBT matching has highest priority
 2. Supports multiple matching conditions: equals, exists, range, contains, etc.
-3. Supports precise matching and fuzzy matching modes
+3. Supports fuzzy matching mode
 4. Rules support priority sorting
 5. Provides rule validation and statistics functionality
 

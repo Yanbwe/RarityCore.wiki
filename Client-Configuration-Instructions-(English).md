@@ -9,7 +9,7 @@ Client configuration file is located at:
 ### 1. enableItemBorderRendering
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable item border rendering
+- **Description**: Whether to enable item border feature
 
 ### 2. itemBorderStyle
 - **Type**: Integer
@@ -26,29 +26,24 @@ Client configuration file is located at:
 ### 4. enableItemNameColor
 - **Type**: Boolean
 - **Default**: true
-- **Description**: Whether to enable item name coloring. Changes item name color based on rarity
+- **Description**: Whether to enable item name coloring. Changes item name color based on item rarity
 
 ### 5. enableTooltipInsert
 - **Type**: Boolean
 - **Default**: true
 - **Description**: Whether to enable tooltip insertion. Displays rarity information in item tooltips
 
-### 6. checkVanillaRarity
-- **Type**: Boolean
-- **Default**: true
-- **Description**: Whether to check vanilla rarity and map it to RarityCore's rarity system
-
-### 7. skipUnconfiguredItems
+### 6. skipUnconfiguredItems
 - **Type**: Boolean
 - **Default**: false
 - **Description**: Whether to skip rendering of items without configured rarity. When enabled, only items with configured rarity will be displayed
 
-### 8. enableCacheSystem
+### 7. enableCacheSystem
 - **Type**: Boolean
 - **Default**: true
 - **Description**: Whether to enable the cache system. Disable this option if conflicts with other optimization mods occur
 
-### 9. starDisplay (Star Display Configuration)
+### 8. starDisplay (Star Display Configuration)
 - **Type**: Object
 - **Description**: Controls how rarity stars are displayed
 
@@ -115,9 +110,10 @@ Cache system status can be viewed using the following commands:
 ```
 /raritycore-client cache stats     # Display cache statistics
 /raritycore-client cache clear     # Clear cache
+/raritycore-client cache health    # Display cache health status
+/raritycore-client cache smart-optimize  # Trigger smart cache optimization
 ```
 
 ## Notes
 
-If the configuration file is corrupted or outdated, you can delete it and reload the configuration to regenerate a default one.
-
+If the configuration file is corrupted or outdated, you can delete it and reload the configuration to regenerate a default one

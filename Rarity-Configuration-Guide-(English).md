@@ -15,9 +15,9 @@ On the other hand, an item that can be crafted with just dirt but has effects su
 ## **Getting Started!**
 After understanding the meaning of rarity, you can officially begin adding or modifying item rarities using the following methods:
 
-### 1. Adding via Resource Pack
-If you are a mod developer, you can add `data/<namespace>/rarity/any_name.json` files in your resource pack, with the following format:
-```
+### 1. Adding via Datapack
+If you are a mod developer, you can add `data/<namespace>/rarity/any_name.json` files in your datapack, with the following format:
+```json
 {
   "minecraft:item_id": rarity_value,
   "another_mod:item_id": rarity_value,
@@ -44,10 +44,10 @@ If you are a mod developer, you can directly register items by calling the publi
 If you are a regular player or modpack developer, you can register or modify rarities via two methods:
 
 **Method 1: FinalRarityConfig Folder**
-Place JSON configuration files in the `config\raritycore\FinalRarityConfig\` folder. File names can be arbitrary, and the format is consistent with resource pack files. The mod will load all JSON files in alphabetical order by filename.
+Place JSON configuration files in the `config\raritycore\FinalRarityConfig\` folder. File names can be arbitrary, and the format is consistent with datapack files. The mod will load all JSON files in alphabetical order by filename.
 
 **Method 2: FinalRarity.json File**
-Register or modify rarities via `config\raritycore\FinalRarity.json`. The format is consistent with resource pack files mentioned above.
+Register or modify rarities via `config\raritycore\FinalRarity.json`. The format is consistent with datapack files mentioned above.
 
 **Loading Priority:**
 The mod loads rarity configurations in the following order, where later-loaded configurations will override earlier-loaded configurations for the same items:
@@ -70,11 +70,12 @@ You can use commands in-game to add or modify rarities. Commands are divided int
 7. `/raritycore export mod <modid>` Exports rarity data for a specific mod
 8. `/raritycore export all-mod` Exports rarity data for all mods to separate files
 9. `/raritycore details` Shows current registered rarity statistics
-10. `/raritycore perf stats` Shows performance statistics
-11. `/raritycore perf optimize` Triggers manual optimization
-12. `/raritycore edit enable/disable/toggle/status` Edit mode control
-13. `/raritycore server reload` Reloads server configuration
-14. `/raritycore server status` Shows server configuration status
+10. `/raritycore details nbt` Shows NBT matching configuration details
+11. `/raritycore perf stats` Shows performance statistics
+12. `/raritycore perf optimize` Triggers manual optimization
+13. `/raritycore edit enable/disable/toggle/status` Edit mode control
+14. `/raritycore server reload` Reloads server configuration
+15. `/raritycore server status` Shows server configuration status
 
 **Client Commands (`/raritycore-client`):**
 1. `/raritycore-client reload` Reloads client configuration
@@ -116,7 +117,7 @@ After enabling edit mode, you can modify item rarities as follows:
 #### Basic Operation Flow
 1. In any game interface (inventory, chest, crafting table, etc.)
 2. Click on the item whose rarity you want to modify
-3. Hold `Ctrl` key and press the corresponding number key to switch rarity level
+3. Hold `Ctrl` key and press the corresponding number key to switch rarity level, or enable delete mode to remove rarity.
 
 #### Rarity Level Mapping
 - `Ctrl + 1` - Level 1
@@ -126,17 +127,25 @@ After enabling edit mode, you can modify item rarities as follows:
 - `Ctrl + 5` - Level 5
 - `Ctrl + 6` - Level 6
 - `Ctrl + 7` - Level 7
+- `Ctrl + 0` - Delete Mode
 
 #### Additional Notes
 
 - Modifications in edit mode will be applied immediately like commands and automatically saved to `config/raritycore/FinalRarity.json` file;
--
-  Remember to disable edit mode after completing edits~
+- Remember to disable edit mode after completing edits~
 ```bash
 /raritycore edit disable
 ```
 
-### 5. Finally
+## **Rarity Priority**
+
+Item rarity retrieval follows this priority order (from highest to lowest):
+1. NBT matching configuration
+2. Apotheosis mod rarity
+3. This mod's configuration (datapack, FinalRarityConfig, FinalRarity.json)
+4. Vanilla rarity mapping
+
+## **Finally**
 To be honest, most mod authors probably won't spend extra effort writing rarity configurations for their own mods, so they can only rely on this mod's built-in configurations for support.
 
 So if you're willing, you can contact me through Bilibili, MC Wiki, GitHub and other places to send me the written configurations, thank you!

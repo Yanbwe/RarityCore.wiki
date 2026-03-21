@@ -4,13 +4,15 @@
 
 ## Overview
 
-The NBT matching system allows dynamically setting rarity through item NBT data, providing a more flexible and precise configuration method than traditional ID matching. The system supports both fuzzy matching and exact matching modes to meet different configuration needs.
+The NBT matching system allows dynamically setting rarity through item NBT data, providing a more flexible and precise configuration method than traditional ID matching. The system supports fuzzy matching mode to meet different configuration needs.
 
 ## Configuration File Location
 
-The mod reads NBT matching configurations from two locations: the configuration folder `config/raritycore/nbt_matches/` and data packs `data/[modid]/nbt_matches/`.
+The mod reads NBT matching configurations from two locations:
+1. Configuration folder: `config/raritycore/nbt_matches/`
+2. Datapack: `data/[modid]/nbt_matches/`
 
-NBT matching configurations in the configuration folder have higher priority than those in data packs.
+NBT matching configurations in the configuration folder have higher priority than those in datapacks.
 
 ### Basic Configuration Structure
 ```json
@@ -34,7 +36,7 @@ NBT matching configurations in the configuration folder have higher priority tha
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | item_id | String | Yes | Item ID, format `modid:item_name` |
-| fuzzy_match | Boolean | Yes | Matching mode: true for fuzzy matching, false for exact matching |
+| fuzzy_match | Boolean | Yes | Matching mode: true for fuzzy matching |
 | priority | Integer | Yes | Priority, higher values have higher priority |
 | rarity | Integer | Yes | Rarity level (1-7) |
 | enabled | Boolean | No | Whether to enable this rule, default true |
@@ -48,9 +50,7 @@ Fuzzy matching allows items to have additional NBT tags beyond those required wh
 For example, when configuring fuzzy matching for tags A and B:
 
 - If an item contains tags A, B, and C, it will match successfully and won't fail due to the extra tag C
-
 - But if an item only contains tags A and C, it cannot match successfully
-
 - An item with only tag A also cannot match successfully
 
 **Example**:
@@ -122,7 +122,7 @@ Checks whether a numeric value is within the specified range.
   "type": "range",
   "min": 0,
   "max": 1000,
-  "description": "Check if the item's damage durability is between 0 and 1000"
+  "description": "Check if the item's consumed durability is between 0 and 1000"
 }
 ```
 
@@ -225,7 +225,29 @@ After applying this configuration, all enchanted books with high-level enchantme
 ```
 After applying this configuration, all ominous banners will match successfully, giving them rarity level 4, while white banners with the same ID remain unaffected.
 
+### Example 4: Match TacZ Glock 17
+```json
+{
+  "item_id": "tacz:modern_kinetic_gun",
+  "fuzzy_match": true,
+  "priority": 100,
+  "rarity": 7,
+  "enabled": true,
+  "description": "Match Glock 17",
+  "conditions": [
+    {
+      "path": "GunId",
+      "type": "contains",
+      "substring": "tacz:glock_17",
+      "description": "Need to use contains mode to match, using equals mode has mysterious bugs"
+    }
+  ]
+}
+```
+After applying this configuration, all Glock 17 will match successfully, giving them rarity level 7, while other guns with the same ID remain unaffected.
+
 ## Notes
-1. Please ensure configuration files strictly follow JSON format specifications, as malformed files will be skipped during reading.
-2. NBT matching rarity takes precedence over other rarity configurations.
-3. You can use the `/raritycore reload` command to reload configurations at any time.
+1. Please ensure configuration files strictly follow JSON format specifications, as malformed files will be skipped during reading
+2. NBT matching rarity has higher priority than other rarity configurations
+3. You can use the `/raritycore reload` command to reload configurations at any time
+4. You can use the `/raritycore details nbt` command to view NBT matching configuration details
