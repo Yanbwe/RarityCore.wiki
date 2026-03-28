@@ -30,11 +30,20 @@ The mod offers two methods for setting item rarity: id matching and nbt matching
 
 url:
 
+内含指令、编辑模式使用方法：  
+Includes commands and usage of edit mode:  
 **[id匹配](https://github.com/Yanbwe/RarityCore/wiki/%E7%A8%80%E6%9C%89%E5%BA%A6%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97-(Chinese))  
 [id matching](https://github.com/Yanbwe/RarityCore/wiki/Rarity-Configuration-Guide-(English))**
 
+适用于1.20.1版本：  
+For version 1.20.1:  
 **[NBT匹配](https://github.com/Yanbwe/RarityCore/wiki/NBT%E5%8C%B9%E9%85%8D%E9%85%8D%E7%BD%AE(Chinese))  
-[NBT matching](https://github.com/Yanbwe/RarityCore/wiki/NBT-Matching-Configuration-(English))**
+[NBT matching](https://github.com/Yanbwe/RarityCore/wiki/NBT-Matching-Configuration-(English))**  
+
+适用于1.21.1+版本：  
+For version 1.21.1+:  
+**[物品组件匹配](%E7%89%A9%E5%93%81%E7%BB%84%E4%BB%B6%E5%8C%B9%E9%85%8D%E9%85%8D%E7%BD%AE%E6%96%87%E6%A1%A3_CN.md)  
+[ItemComponentMatching](ItemComponentMatchingConfiguration_EN.md)**
 
 ## 客户端配置/Client Config
 如果你需要控制 物品名称变色、工具提示插入、物品背景纹理，或制作包含物品背景纹理的资源包，请你查看这个页面。
