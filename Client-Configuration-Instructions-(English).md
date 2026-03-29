@@ -43,7 +43,12 @@ Client configuration file is located at:
 - **Default**: true
 - **Description**: Whether to enable the cache system. Disable this option if conflicts with other optimization mods occur
 
-### 8. starDisplay (Star Display Configuration)
+### 8.  enableSophisticatedCoreAdapter
+- **Type**: Boolean
+- **Default**: true
+- **Description**: Used to toggle compatibility with the rendering of the Elegant Core. This configuration option is only available after version 1.21.11
+
+### 9. starDisplay (Star Display Configuration)
 - **Type**: Object
 - **Description**: Controls how rarity stars are displayed
 
